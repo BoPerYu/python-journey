@@ -1,6 +1,6 @@
 # 冻结 Qwen 的句对分类实验
 
-项目跨W9、W10，目录现为 `w9~w10-qwen-head`；此次仅迁移目录和更新操作路径，既有缓存、训练结果及学生核心内容保持不变。
+项目横跨W9、W10，目录现为 `w9~w10-qwen-head`；此次迁移保持既有缓存、结果及学生核心不变。
 
 ## 当前状态：Reranker 分类头训练与固定 dev500 诊断已完成（2026-11-30汇总）
 
@@ -11,6 +11,7 @@
 **给老师的在线入口**：[实验结果与原始报告](reports/reranker_train200_dev500_20261128/README.md) · [模型Release下载页](https://github.com/BoPerYu/python-journey/releases/tag/qwen-reranker-train200-20261128-v1) · [完整离线模型ZIP（约1.21GB）](https://github.com/BoPerYu/python-journey/releases/download/qwen-reranker-train200-20261128-v1/qwen_reranker_lcqmc_full_offline.zip) · [轻量分类头ZIP](https://github.com/BoPerYu/python-journey/releases/download/qwen-reranker-train200-20261128-v1/qwen_reranker_lcqmc_head.zip)。
 
 `reports/`随代码提交指标、训练配置、环境、loss、500条预测（ID/标签/分数）及指纹。完整离线ZIP包含冻结主干、tokenizer、训练后的头、配置、依赖说明和[独立推理入口](predict_reranker.py)；模型大文件通过Release分发。未公开原始数据全文或将缓存加入Git。模型包解压后的加载、500条缓存预测重算及2对真实输入前向核验记录见[发布核验](reports/reranker_train200_dev500_20261128/verification.json)。
+
 
 以下均为同一批固定 dev500 的诊断结果，**不是正式 test 成绩**：
 
