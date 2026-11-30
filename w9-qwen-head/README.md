@@ -1,4 +1,22 @@
-# 11/20 Python：冻结 Qwen，训练一个句对分类头
+# 冻结 Qwen 的句对分类头实验
+
+## W10 当前入口
+
+2026-11-24 已将 W10 候选清单准备脚本归回本项目，`student_head.py` 保持本人原实现。W9 train20/dev20小流程已通过；本周第二项交付继续围绕冻结Qwen、训练分类头推进。
+
+`prepare_qwen_candidate.py` 仅负责下一轮候选准备。运行：
+
+```powershell
+& 'D:\Code\python-journey\.venv-qwen313\Scripts\python.exe' -B -X utf8 'D:\Code\python-journey\w9-qwen-head\prepare_qwen_candidate.py'
+```
+
+预期输出 `QWEN_CANDIDATE_READY`，候选清单位于 `artifacts/w10/candidate/`：train200、原固定dev500、1392条不同句子；80条文本出现在旧缓存中，是否可复用须核查完整编码契约，另有1312条待编码。命令可重复核对，拒绝覆盖不一致的清单。
+
+候选清单已准备，不代表这轮编码或训练完成。旧 `pipeline.py` 严格接受20/20，不能把200/500清单直接交给它。扩大轮的编码及拟合仍需独立外围入口；本人原特征和fit函数继续复用，不新增模型。
+
+原固定dev500已被查看，仅作诊断；原始test不用于定设置。本项目 `artifacts/` 为本地缓存和运行产物，不进入Git。迁移后原33项检查通过，候选准备复跑一致；详细进度见 [W10D2任务卡](D:/Desktop/校/计算机/打卡训练/W10/W10D2_今日任务.md)。
+
+## W9 train20 dev20 小流程记录
 
 **11/20 完成验收**：本人已完成 `student_head.py` 两个核心。33项检查通过（学生固定用例4项、外围29项）；在 `artifacts/verified_20261120_review` 独立拟合，权重、偏置与预测均与原产物一致。原结果未覆盖。以下各节保留任务说明与复跑方法，不表示核心仍为 TODO。本人笔记批注与结果解释的验收状态见 [当日复核记录](D:/Desktop/校/计算机/打卡训练/W9/W9D5_完成检查与笔记反馈_2026-11-20.md)。
 
