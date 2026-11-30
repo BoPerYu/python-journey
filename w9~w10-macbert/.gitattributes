@@ -1,0 +1,6 @@
+# Source fingerprints and archived evidence must survive checkout unchanged.
+student*.py -text
+fixtures/** -text
+report/** -text
+colab/20261126_*/** -text
+autodl/*.sh text eol=lf

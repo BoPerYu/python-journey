@@ -1,0 +1,2 @@
+# Preserve the exact student source used by cached-result fingerprints.
+student*.py -text
