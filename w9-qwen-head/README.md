@@ -6,6 +6,11 @@
 
 ### 实际结果与结论
 
+**给老师的在线入口**：[实验结果与原始报告](reports/reranker_train200_dev500_20261128/README.md) · [模型Release下载页](https://github.com/BoPerYu/python-journey/releases/tag/qwen-reranker-train200-20261128-v1) · [完整离线模型ZIP（约1.21GB）](https://github.com/BoPerYu/python-journey/releases/download/qwen-reranker-train200-20261128-v1/qwen_reranker_lcqmc_full_offline.zip) · [轻量分类头ZIP](https://github.com/BoPerYu/python-journey/releases/download/qwen-reranker-train200-20261128-v1/qwen_reranker_lcqmc_head.zip)。
+
+`reports/`随代码提交指标、训练配置、环境、loss、500条预测（ID/标签/分数）及指纹。完整离线ZIP包含冻结主干、tokenizer、训练后的头、配置、依赖说明和[独立推理入口](predict_reranker.py)；模型大文件通过Release分发。未公开原始数据全文或将缓存加入Git。模型包解压后的加载、500条缓存预测重算及2对真实输入前向核验记录见[发布核验](reports/reranker_train200_dev500_20261128/verification.json)。
+
+
 以下均为同一批固定 dev500 的诊断结果，**不是正式 test 成绩**：
 
 | 方案 | 本任务使用的监督数据 | Accuracy | Macro-F1 |
@@ -62,7 +67,7 @@ Dev共正确417对、错误83对；混淆矩阵为 `[[211,67],[16,206]]`，行�
 
 当前Reranker入口为 [reranker_support.py](reranker_support.py)，详细接口与运行说明见 [RERANKER_RUN.md](RERANKER_RUN.md)，核心验收与命令见 [RERANKER_REVIEW_20261128.md](RERANKER_REVIEW_20261128.md)。两份说明中较早日期的“尚未训练”只反映当时状态；当前实际完成情况以本README文首和本次结果报告为准。旧 `pipeline.py` 仅用于20/20，`expanded_pipeline.py` 对应历史Embedding的200/500实验。
 
-以下路径相对于本项目；**`artifacts/`、预训练模型和虚拟环境被Git忽略，权重、缓存及逐条预测保存在本地，不随README上传GitHub**。当前运行目录为 `artifacts/reranker/20261127_cpu_f32_v1/`，日期是目录创建日期，实际编码及拟合完成于2026-11-28。
+以下路径相对于本项目；**`artifacts/`、预训练模型和虚拟环境仍被Git忽略，原始本地产物完整保留；公开报告副本位于`reports/`，可加载模型包位于上述Release**。当前运行目录为 `artifacts/reranker/20261127_cpu_f32_v1/`，日期是目录创建日期，实际编码及拟合完成于2026-11-28。
 
 | 当前运行目录内的文件 | 用途 |
 | --- | --- |
