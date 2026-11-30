@@ -1,0 +1,283 @@
+{
+  "status": "GPU_PROBE_OK",
+  "scope": "GPU migration probe; not full training or paper accuracy",
+  "micro_batch_size": 2,
+  "effective_batch_size": 64,
+  "accumulation_steps": 32,
+  "max_length": 128,
+  "padding": "max_length",
+  "dtype": "float32",
+  "seed": 42,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.0,
+  "scheduler": null,
+  "optimizer": "torch.optim.AdamW, foreach=False; same probe recipe as CPU",
+  "sample_manifest_sha256": "f457bba4169e28eef3a6d12fe4c2cd92d795ea6ae4dabf0ef4e02c32347b24c3",
+  "student_step_sha256": "0c2dd6d527c7b39f65520aa1d9d2dd7e5aada43b80bea7e2601e1e2d27a9ecb4",
+  "checkpoint_saved": false,
+  "full_training_started": false,
+  "full_training_entry_ready": false,
+  "test_opened": false,
+  "dev_evaluated": false,
+  "persistent_dir": "/content/drive/MyDrive/macbert_w10/gpu_probes/20261126_170611_3c525f",
+  "updates": [
+    {
+      "update": 1,
+      "role": "warmup",
+      "samples": 64,
+      "seconds": 5.776322152999967,
+      "observation": {
+        "zero_grad_count": 1,
+        "forward_count": 32,
+        "backward_count": 32,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.7777121737599373,
+        "selected_gradient_norms": {
+          "classifier.weight": 2.94028639793396,
+          "bert.encoder.layer.0.attention.self.query.weight": 0.14546391367912292,
+          "bert.encoder.layer.23.attention.self.query.weight": 0.07509806752204895
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 2.0001083612442017e-05,
+          "bert.encoder.layer.0.attention.self.query.weight": 2.0001083612442017e-05,
+          "bert.encoder.layer.23.attention.self.query.weight": 2.0001083612442017e-05
+        }
+      },
+      "input_devices": {
+        "input_ids": "cuda:0",
+        "token_type_ids": "cuda:0",
+        "attention_mask": "cuda:0",
+        "labels": "cuda:0"
+      },
+      "input_shapes": {
+        "input_ids": [
+          2,
+          128
+        ],
+        "token_type_ids": [
+          2,
+          128
+        ],
+        "attention_mask": [
+          2,
+          128
+        ],
+        "labels": [
+          2
+        ]
+      },
+      "all32_outputs_on_cuda": true,
+      "peak_allocated_bytes": 5407132672,
+      "peak_reserved_bytes": 5649727488
+    },
+    {
+      "update": 2,
+      "role": "timed",
+      "samples": 64,
+      "seconds": 4.755499697999994,
+      "observation": {
+        "zero_grad_count": 1,
+        "forward_count": 32,
+        "backward_count": 32,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.6804107641801238,
+        "selected_gradient_norms": {
+          "classifier.weight": 1.3477362394332886,
+          "bert.encoder.layer.0.attention.self.query.weight": 0.1460849493741989,
+          "bert.encoder.layer.23.attention.self.query.weight": 0.0661541223526001
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 2.002716064453125e-05,
+          "bert.encoder.layer.0.attention.self.query.weight": 2.002716064453125e-05,
+          "bert.encoder.layer.23.attention.self.query.weight": 2.002716064453125e-05
+        }
+      },
+      "input_devices": {
+        "input_ids": "cuda:0",
+        "token_type_ids": "cuda:0",
+        "attention_mask": "cuda:0",
+        "labels": "cuda:0"
+      },
+      "input_shapes": {
+        "input_ids": [
+          2,
+          128
+        ],
+        "token_type_ids": [
+          2,
+          128
+        ],
+        "attention_mask": [
+          2,
+          128
+        ],
+        "labels": [
+          2
+        ]
+      },
+      "all32_outputs_on_cuda": true,
+      "peak_allocated_bytes": 5785706496,
+      "peak_reserved_bytes": 5886705664
+    }
+  ],
+  "gpu_name": "Tesla T4",
+  "gpu_total_bytes": 15637086208,
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "cuda": "13.0"
+  },
+  "core_check": {
+    "status": "ACCUMULATION_CORE_OK",
+    "cases": 6,
+    "checks": [
+      {
+        "micro_batch_size": 1,
+        "max_gradient_error": 2.7755575615628914e-17,
+        "zero_grad_count": 1,
+        "forward_count": 64,
+        "backward_count": 64,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.554713851644118,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.4025291628807448,
+          "classifier.bias": 0.0009757960717953688
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475927,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      },
+      {
+        "micro_batch_size": 2,
+        "max_gradient_error": 8.326672684688674e-17,
+        "zero_grad_count": 1,
+        "forward_count": 32,
+        "backward_count": 32,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.554713851644118,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.4025291628807448,
+          "classifier.bias": 0.000975796071795352
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475955,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      },
+      {
+        "micro_batch_size": 4,
+        "max_gradient_error": 1.1102230246251565e-16,
+        "zero_grad_count": 1,
+        "forward_count": 16,
+        "backward_count": 16,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.554713851644118,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.40252916288074486,
+          "classifier.bias": 0.000975796071795348
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475955,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      },
+      {
+        "micro_batch_size": 8,
+        "max_gradient_error": 8.326672684688674e-17,
+        "zero_grad_count": 1,
+        "forward_count": 8,
+        "backward_count": 8,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.554713851644118,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.40252916288074486,
+          "classifier.bias": 0.0009757960717953471
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475955,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      },
+      {
+        "micro_batch_size": 32,
+        "max_gradient_error": 5.551115123125783e-17,
+        "zero_grad_count": 1,
+        "forward_count": 2,
+        "backward_count": 2,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.554713851644118,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.40252916288074486,
+          "classifier.bias": 0.0009757960717953398
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475955,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      },
+      {
+        "micro_batch_size": 64,
+        "max_gradient_error": 0.0,
+        "zero_grad_count": 1,
+        "forward_count": 1,
+        "backward_count": 1,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.5547138516441181,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.4025291628807448,
+          "classifier.bias": 0.0009757960717953495
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475927,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      }
+    ],
+    "scope": "nonempty equal-size microbatches totaling64; unequal tail batches not covered"
+  },
+  "model_repo": "hfl/chinese-macbert-large",
+  "model_revision": "1cf2677c782975600ce58e2961656b1b29eddbae",
+  "model_device": "cuda:0",
+  "model_layers": 24,
+  "hidden_size": 1024,
+  "attention_heads": 16,
+  "loading_info": {
+    "missing_keys": [
+      "classifier.bias",
+      "classifier.weight"
+    ],
+    "unexpected_keys": [
+      "cls.predictions.bias",
+      "cls.predictions.decoder.bias",
+      "cls.predictions.decoder.weight",
+      "cls.predictions.transform.LayerNorm.bias",
+      "cls.predictions.transform.LayerNorm.weight",
+      "cls.predictions.transform.dense.bias",
+      "cls.predictions.transform.dense.weight",
+      "cls.seq_relationship.bias",
+      "cls.seq_relationship.weight"
+    ],
+    "mismatched_keys": [],
+    "error_msgs": []
+  },
+  "actual_samples": 128,
+  "actual_updates": 2,
+  "timed64_seconds": 4.755499697999994,
+  "pairs_per_second": 13.458102000703793,
+  "cpu_timed64_seconds": 135.65325870000015,
+  "cpu_to_gpu_speedup": 28.525553004882205,
+  "rough_train_only_hours_3epochs": 14.784526574123262,
+  "estimate_limit": "Single timed64 group; excludes dev evaluation, checkpointing, download, runtime interruption and restarts; not a quota guarantee.",
+  "student_core_unchanged": true,
+  "process_seconds": 43.77682446799997
+}

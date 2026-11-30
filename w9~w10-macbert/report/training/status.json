@@ -1,0 +1,63 @@
+{
+  "training_epochs": 3,
+  "evaluation_epochs": 3,
+  "planned_epochs": 3,
+  "history": [
+    {
+      "epoch": 1,
+      "rows": 8802,
+      "accuracy": 0.8932060895251079,
+      "macro_f1": 0.8932043030538745,
+      "confusion_matrix": [
+        [
+          3913,
+          487
+        ],
+        [
+          453,
+          3949
+        ]
+      ],
+      "rule": "argmax, ties class0"
+    },
+    {
+      "epoch": 2,
+      "rows": 8802,
+      "accuracy": 0.8985457850488525,
+      "macro_f1": 0.8983240987023009,
+      "confusion_matrix": [
+        [
+          3749,
+          651
+        ],
+        [
+          242,
+          4160
+        ]
+      ],
+      "rule": "argmax, ties class0"
+    },
+    {
+      "epoch": 3,
+      "rows": 8802,
+      "accuracy": 0.9051351965462395,
+      "macro_f1": 0.9051042310268017,
+      "confusion_matrix": [
+        [
+          3904,
+          496
+        ],
+        [
+          339,
+          4063
+        ]
+      ],
+      "rule": "argmax, ties class0"
+    }
+  ],
+  "best": {
+    "epoch": 3,
+    "accuracy": 0.9051351965462395
+  },
+  "understanding_verified": false
+}

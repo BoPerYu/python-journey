@@ -1,0 +1,26 @@
+{
+  "model_load_verified": true,
+  "architecture": [
+    24,
+    1024,
+    16
+  ],
+  "synthetic_forward_rows": 2,
+  "logits_shape": [
+    2,
+    2
+  ],
+  "synthetic_forward_finite": true,
+  "full_test_rerun": false,
+  "weights_verified_against_original_export": true,
+  "student_core_changed": false,
+  "unit_tests": {
+    "macbert": 49,
+    "macbert_autodl": 11,
+    "macbert_colab": 17,
+    "qwen": 47
+  },
+  "total_unit_tests": 124,
+  "shell_syntax_verified": true,
+  "understanding_verified": false
+}

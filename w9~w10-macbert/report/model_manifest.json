@@ -1,0 +1,35 @@
+{
+  "model_files": {
+    "config.json": "68175035efe8999152c31436015d2e2110a1947ae753ed5c3de65138d5122066",
+    "model.safetensors": "d5acf4ce0ab99a6590e4511cb65aec72960a955d5e710ef32c212a2b102472f1",
+    "tokenizer_config.json": "86edfbd1d109094d4ea6a04c83822681bd05e495ced8de2cbcd6fea518da3440",
+    "tokenizer.json": "400c2cb8ebfcd1cd18e58d7fc8605a83cf62165b75512e5112984203b16ada37"
+  },
+  "selected_epoch": 3,
+  "architecture": {
+    "layers": 24,
+    "hidden_size": 1024,
+    "attention_heads": 16
+  },
+  "test_sha256": "8969f9c16050f40df9da6f591443a47bc14c17a504a354ee4cc4ab5b9aa303d9",
+  "test_rows": 12500,
+  "dev_accuracy": 0.9051351965462395,
+  "test_metrics": {
+    "rows": 12500,
+    "accuracy": 0.8696,
+    "macro_f1": 0.8686733592226752,
+    "confusion_matrix": [
+      [
+        4910,
+        1340
+      ],
+      [
+        290,
+        5960
+      ]
+    ],
+    "rule": "argmax, ties class0"
+  },
+  "pretrained_repo": "hfl/chinese-macbert-large",
+  "pretrained_revision": "1cf2677c782975600ce58e2961656b1b29eddbae"
+}

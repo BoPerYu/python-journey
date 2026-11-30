@@ -1,0 +1,50 @@
+{
+  "source": "/root/autodl-tmp/macbert_large_500/imports/large_seed42_20261127_102047",
+  "source_checkpoint": "checkpoint_000500_c5e43d46",
+  "source_state_sha256": "490008c5f517bcba63a62435371f5f5706ec04ea3313df6306ed6f709b378026",
+  "source_identity": {
+    "recipe": {
+      "seed": 42,
+      "epochs": 3,
+      "rows": 238766,
+      "dev_rows": 8802,
+      "length": 128,
+      "micro": 8,
+      "effective": 64,
+      "updates_per_epoch": 3731,
+      "total_updates": 11193,
+      "warmup": 1119,
+      "lr": 2e-05,
+      "weight_decay": 0.01,
+      "eps": 1e-06,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "clip": 1.0,
+      "save_every": 500,
+      "dtype": "float32",
+      "attention": "eager",
+      "tf32": false,
+      "selection": "dev_accuracy_then_earlier_epoch"
+    },
+    "manifest_sha256": "3c28716e31aa82e36de99b1416e68ecb1641f1809d88f98f652cd29f722cf8de",
+    "versions": {
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.22.1",
+      "cuda": "13.0",
+      "gpu": "Tesla T4"
+    }
+  },
+  "imported_progress": {
+    "epoch": 0,
+    "next_group": 500,
+    "global_step": 500,
+    "samples": 32000,
+    "best": null,
+    "history": []
+  },
+  "checkpoint_bytes_unchanged": true,
+  "old_source_untouched": true
+}

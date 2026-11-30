@@ -1,0 +1,54 @@
+{
+  "scope": "public MacBERT-large pretrained weights; LCQMC single-seed fine-tuning",
+  "training_epochs": 3,
+  "dev_epochs": 3,
+  "selected_epoch": 3,
+  "selection": "dev_accuracy_then_earlier_epoch",
+  "dev": {
+    "epoch": 3,
+    "rows": 8802,
+    "accuracy": 0.9051351965462395,
+    "macro_f1": 0.9051042310268017,
+    "confusion_matrix": [
+      [
+        3904,
+        496
+      ],
+      [
+        339,
+        4063
+      ]
+    ],
+    "rule": "argmax, ties class0"
+  },
+  "test": {
+    "rows": 12500,
+    "accuracy": 0.8696,
+    "macro_f1": 0.8686733592226752,
+    "confusion_matrix": [
+      [
+        4910,
+        1340
+      ],
+      [
+        290,
+        5960
+      ]
+    ],
+    "rule": "argmax, ties class0"
+  },
+  "test_evaluation_seconds": 44.22479312866926,
+  "preparation_completed": true,
+  "real_training_completed": true,
+  "dev_evaluation_completed": true,
+  "test_evaluation_completed": true,
+  "understanding_verified": false,
+  "paper_comparison_completed": false,
+  "release_url": "https://github.com/BoPerYu/python-journey/releases/tag/macbert-large-lcqmc-seed42-20261130",
+  "source_path_mapping": {
+    "w9-macbert": "w9~w10-macbert",
+    "w9-qwen-head": "w9~w10-qwen-head"
+  },
+  "original_reports_rewritten": false,
+  "retraining_performed_for_rename": false
+}

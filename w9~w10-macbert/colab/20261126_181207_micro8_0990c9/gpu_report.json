@@ -1,0 +1,426 @@
+{
+  "status": "GPU_PROBE_OK",
+  "scope": "GPU microbatch comparison; not full training or paper accuracy",
+  "micro_batch_size": 8,
+  "effective_batch_size": 64,
+  "accumulation_steps": 8,
+  "max_length": 128,
+  "padding": "max_length",
+  "dtype": "float32",
+  "seed": 42,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.0,
+  "scheduler": null,
+  "optimizer": "torch.optim.AdamW, foreach=False; same probe recipe as CPU",
+  "sample_manifest_sha256": "f457bba4169e28eef3a6d12fe4c2cd92d795ea6ae4dabf0ef4e02c32347b24c3",
+  "student_step_sha256": "0c2dd6d527c7b39f65520aa1d9d2dd7e5aada43b80bea7e2601e1e2d27a9ecb4",
+  "checkpoint_saved": false,
+  "full_training_started": false,
+  "full_training_entry_ready": false,
+  "test_opened": false,
+  "dev_evaluated": false,
+  "persistent_dir": "/content/drive/MyDrive/macbert_w10/gpu_probes/20261126_181207_micro8_0990c9",
+  "updates": [
+    {
+      "update": 1,
+      "role": "warmup",
+      "samples": 64,
+      "seconds": 4.503591449999988,
+      "observation": {
+        "zero_grad_count": 1,
+        "forward_count": 8,
+        "backward_count": 8,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.7697737663984299,
+        "selected_gradient_norms": {
+          "classifier.weight": 2.813018321990967,
+          "bert.encoder.layer.0.attention.self.query.weight": 0.17381064593791962,
+          "bert.encoder.layer.23.attention.self.query.weight": 0.07526862621307373
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 2.0001083612442017e-05,
+          "bert.encoder.layer.0.attention.self.query.weight": 2.0001083612442017e-05,
+          "bert.encoder.layer.23.attention.self.query.weight": 2.0001083612442017e-05
+        }
+      },
+      "input_devices": {
+        "input_ids": "cuda:0",
+        "token_type_ids": "cuda:0",
+        "attention_mask": "cuda:0",
+        "labels": "cuda:0"
+      },
+      "input_shapes": {
+        "input_ids": [
+          8,
+          128
+        ],
+        "token_type_ids": [
+          8,
+          128
+        ],
+        "attention_mask": [
+          8,
+          128
+        ],
+        "labels": [
+          8
+        ]
+      },
+      "micro_batches_in_update": 8,
+      "all_micro_outputs_on_cuda": true,
+      "pair_ids": [
+        "train:167622",
+        "train:029185",
+        "train:006557",
+        "train:194394",
+        "train:072098",
+        "train:064197",
+        "train:058514",
+        "train:036580",
+        "train:193062",
+        "train:026869",
+        "train:177393",
+        "train:194162",
+        "train:233880",
+        "train:142965",
+        "train:022791",
+        "train:154795",
+        "train:110605",
+        "train:008332",
+        "train:007812",
+        "train:024562",
+        "train:057315",
+        "train:060991",
+        "train:132476",
+        "train:157816",
+        "train:006957",
+        "train:147128",
+        "train:052125",
+        "train:187701",
+        "train:170364",
+        "train:183849",
+        "train:142854",
+        "train:109975",
+        "train:057788",
+        "train:117758",
+        "train:154473",
+        "train:072927",
+        "train:212188",
+        "train:227882",
+        "train:001704",
+        "train:198917",
+        "train:211241",
+        "train:041854",
+        "train:183014",
+        "train:110786",
+        "train:089195",
+        "train:072843",
+        "train:040759",
+        "train:056444",
+        "train:200146",
+        "train:088237",
+        "train:026794",
+        "train:024313",
+        "train:099596",
+        "train:025354",
+        "train:094105",
+        "train:222166",
+        "train:090166",
+        "train:158264",
+        "train:069343",
+        "train:211584",
+        "train:011391",
+        "train:191295",
+        "train:120436",
+        "train:140569"
+      ],
+      "peak_allocated_bytes": 5407120384,
+      "peak_reserved_bytes": 5475663872
+    },
+    {
+      "update": 2,
+      "role": "timed",
+      "samples": 64,
+      "seconds": 4.205702957000028,
+      "observation": {
+        "zero_grad_count": 1,
+        "forward_count": 8,
+        "backward_count": 8,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.6966032609343529,
+        "selected_gradient_norms": {
+          "classifier.weight": 1.339976191520691,
+          "bert.encoder.layer.0.attention.self.query.weight": 0.09780406951904297,
+          "bert.encoder.layer.23.attention.self.query.weight": 0.06117478013038635
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 2.002716064453125e-05,
+          "bert.encoder.layer.0.attention.self.query.weight": 2.002716064453125e-05,
+          "bert.encoder.layer.23.attention.self.query.weight": 2.002716064453125e-05
+        }
+      },
+      "input_devices": {
+        "input_ids": "cuda:0",
+        "token_type_ids": "cuda:0",
+        "attention_mask": "cuda:0",
+        "labels": "cuda:0"
+      },
+      "input_shapes": {
+        "input_ids": [
+          8,
+          128
+        ],
+        "token_type_ids": [
+          8,
+          128
+        ],
+        "attention_mask": [
+          8,
+          128
+        ],
+        "labels": [
+          8
+        ]
+      },
+      "micro_batches_in_update": 8,
+      "all_micro_outputs_on_cuda": true,
+      "pair_ids": [
+        "train:032723",
+        "train:099231",
+        "train:020657",
+        "train:144715",
+        "train:076855",
+        "train:217424",
+        "train:164795",
+        "train:162142",
+        "train:232116",
+        "train:225892",
+        "train:094801",
+        "train:151350",
+        "train:050408",
+        "train:184700",
+        "train:018234",
+        "train:012013",
+        "train:173347",
+        "train:059743",
+        "train:202656",
+        "train:075862",
+        "train:020917",
+        "train:224217",
+        "train:061025",
+        "train:227144",
+        "train:026477",
+        "train:099648",
+        "train:072870",
+        "train:118859",
+        "train:166641",
+        "train:218658",
+        "train:095639",
+        "train:042639",
+        "train:097041",
+        "train:093133",
+        "train:054922",
+        "train:175683",
+        "train:069987",
+        "train:183978",
+        "train:179188",
+        "train:169879",
+        "train:018718",
+        "train:159681",
+        "train:166456",
+        "train:044863",
+        "train:140022",
+        "train:191137",
+        "train:064176",
+        "train:042835",
+        "train:121179",
+        "train:099472",
+        "train:070766",
+        "train:167773",
+        "train:180398",
+        "train:146002",
+        "train:057571",
+        "train:179468",
+        "train:085009",
+        "train:220949",
+        "train:201409",
+        "train:203424",
+        "train:014664",
+        "train:060044",
+        "train:215431",
+        "train:008415"
+      ],
+      "peak_allocated_bytes": 7398699520,
+      "peak_reserved_bytes": 7612661760
+    }
+  ],
+  "gpu_name": "Tesla T4",
+  "gpu_total_bytes": 15637086208,
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "cuda": "13.0"
+  },
+  "core_check": {
+    "status": "ACCUMULATION_CORE_OK",
+    "cases": 6,
+    "checks": [
+      {
+        "micro_batch_size": 1,
+        "max_gradient_error": 2.7755575615628914e-17,
+        "zero_grad_count": 1,
+        "forward_count": 64,
+        "backward_count": 64,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.554713851644118,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.4025291628807448,
+          "classifier.bias": 0.0009757960717953688
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475927,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      },
+      {
+        "micro_batch_size": 2,
+        "max_gradient_error": 8.326672684688674e-17,
+        "zero_grad_count": 1,
+        "forward_count": 32,
+        "backward_count": 32,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.554713851644118,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.4025291628807448,
+          "classifier.bias": 0.000975796071795352
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475955,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      },
+      {
+        "micro_batch_size": 4,
+        "max_gradient_error": 1.1102230246251565e-16,
+        "zero_grad_count": 1,
+        "forward_count": 16,
+        "backward_count": 16,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.554713851644118,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.40252916288074486,
+          "classifier.bias": 0.000975796071795348
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475955,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      },
+      {
+        "micro_batch_size": 8,
+        "max_gradient_error": 8.326672684688674e-17,
+        "zero_grad_count": 1,
+        "forward_count": 8,
+        "backward_count": 8,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.554713851644118,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.40252916288074486,
+          "classifier.bias": 0.0009757960717953471
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475955,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      },
+      {
+        "micro_batch_size": 32,
+        "max_gradient_error": 5.551115123125783e-17,
+        "zero_grad_count": 1,
+        "forward_count": 2,
+        "backward_count": 2,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.554713851644118,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.40252916288074486,
+          "classifier.bias": 0.0009757960717953398
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475955,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      },
+      {
+        "micro_batch_size": 64,
+        "max_gradient_error": 0.0,
+        "zero_grad_count": 1,
+        "forward_count": 1,
+        "backward_count": 1,
+        "optimizer_step_count": 1,
+        "samples": 64,
+        "returned_mean_loss": 0.5547138516441181,
+        "selected_gradient_norms": {
+          "classifier.weight": 0.4025291628807448,
+          "classifier.bias": 0.0009757960717953495
+        },
+        "selected_parameter_max_changes": {
+          "classifier.weight": 0.009426280994475927,
+          "classifier.bias": 3.449960097108573e-05
+        }
+      }
+    ],
+    "scope": "nonempty equal-size microbatches totaling64; unequal tail batches not covered"
+  },
+  "model_repo": "hfl/chinese-macbert-large",
+  "model_revision": "1cf2677c782975600ce58e2961656b1b29eddbae",
+  "model_device": "cuda:0",
+  "model_layers": 24,
+  "hidden_size": 1024,
+  "attention_heads": 16,
+  "loading_info": {
+    "missing_keys": [
+      "classifier.bias",
+      "classifier.weight"
+    ],
+    "unexpected_keys": [
+      "cls.predictions.bias",
+      "cls.predictions.decoder.bias",
+      "cls.predictions.decoder.weight",
+      "cls.predictions.transform.LayerNorm.bias",
+      "cls.predictions.transform.LayerNorm.weight",
+      "cls.predictions.transform.dense.bias",
+      "cls.predictions.transform.dense.weight",
+      "cls.seq_relationship.bias",
+      "cls.seq_relationship.weight"
+    ],
+    "mismatched_keys": [],
+    "error_msgs": []
+  },
+  "actual_samples": 128,
+  "actual_updates": 2,
+  "timed64_seconds": 4.205702957000028,
+  "pairs_per_second": 15.217432294755278,
+  "gpu_micro2_reference_seconds": 4.755499697999994,
+  "gpu_micro2_reference_name": "Tesla T4",
+  "gpu_micro2_reference_versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "cuda": "13.0"
+  },
+  "same_GPU_model_and_versions_as_reference": true,
+  "observed_ratio_vs_previous_gpu_micro2": 1.130726479406939,
+  "reference_limit": "Same model name and software does not prove same physical GPU/clock. If setup differs, do not attribute speed ratio to microbatch size alone.",
+  "rough_train_only_hours_3epochs": 13.075245732175373,
+  "estimate_limit": "Single timed64 group; excludes dev evaluation, checkpointing, download, runtime interruption and restarts; not a quota guarantee.",
+  "student_core_unchanged": true,
+  "process_seconds": 23.044875880000006
+}

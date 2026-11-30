@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-26",
+  "variant": "micro8",
+  "files": {
+    "accumulation_checks.py": {
+      "bytes": 8655,
+      "sha256": "a3db1d509c2b6eeaee2de1eb5d0c4e99524269e475914f394927f5804bb63691"
+    },
+    "colab_probe.py": {
+      "bytes": 15487,
+      "sha256": "8d79d040dbc44258ba9d5338ecb0e752dbda186817a4ad05f084c5cb891dfd7a"
+    },
+    "cpu_baseline.json": {
+      "bytes": 1935,
+      "sha256": "538e3c73c00596be14e318589f36e45d85475650a381de8cb812da49630a7170"
+    },
+    "data/dev.txt": {
+      "bytes": 690285,
+      "sha256": "d3cd41ed89b8f6196a76ebff2aa03d5ecf42edcd12942aa865d34f7e570af7c2"
+    },
+    "data/train.txt": {
+      "bytes": 16509171,
+      "sha256": "8d9d196cb8b86e53a6ccb9d2c0682844d973eebe089590b2c46388a03d63f639"
+    },
+    "fixed_train128.json": {
+      "bytes": 27255,
+      "sha256": "f457bba4169e28eef3a6d12fe4c2cd92d795ea6ae4dabf0ef4e02c32347b24c3"
+    },
+    "gpu_micro2_reference.json": {
+      "bytes": 8994,
+      "sha256": "13c6f760a8a629cc1e61f98a3f96e50f3b3b5c027617c819a89f31107d537ff8"
+    },
+    "model_spec.json": {
+      "bytes": 1113,
+      "sha256": "36abfd33b96c26ec661522a477de6e4df01b6583137d518aaa460e8c8d235e36"
+    },
+    "README.md": {
+      "bytes": 287,
+      "sha256": "01ca5b726bcc2ee6a52def82eda6347131094a29ecba5c325c6799bfd33430cd"
+    },
+    "run_config.json": {
+      "bytes": 331,
+      "sha256": "9a7fbb67065b00f4db942aa9c7bb80f36c4579453dc18d900f38ab0e54b3ea5a"
+    },
+    "student_step.py": {
+      "bytes": 2871,
+      "sha256": "0c2dd6d527c7b39f65520aa1d9d2dd7e5aada43b80bea7e2601e1e2d27a9ecb4"
+    }
+  },
+  "test_included": false,
+  "model_weights_included": false
+}

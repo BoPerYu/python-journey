@@ -1,0 +1,79 @@
+{
+  "recipe": {
+    "seed": 42,
+    "epochs": 3,
+    "rows": 238766,
+    "dev_rows": 8802,
+    "length": 128,
+    "micro": 8,
+    "effective": 64,
+    "updates_per_epoch": 3731,
+    "total_updates": 11193,
+    "warmup": 1119,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "eps": 1e-06,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "clip": 1.0,
+    "save_every": 200,
+    "dtype": "float32",
+    "attention": "eager",
+    "tf32": false,
+    "selection": "dev_accuracy_then_earlier_epoch"
+  },
+  "core_check": {
+    "status": "CORE_CLIP_OK",
+    "events": [
+      "zero",
+      "forward",
+      "forward",
+      "clip",
+      "step"
+    ],
+    "norm_before": 333.0294494628906,
+    "norm_at_step": 0.9999999403953552
+  },
+  "core_ready": true,
+  "purpose": "formal large candidate; GPU restore must pass before long training",
+  "files": {
+    "data/dev.txt": {
+      "sha256": "d3cd41ed89b8f6196a76ebff2aa03d5ecf42edcd12942aa865d34f7e570af7c2",
+      "bytes": 690285
+    },
+    "data/train.txt": {
+      "sha256": "8d9d196cb8b86e53a6ccb9d2c0682844d973eebe089590b2c46388a03d63f639",
+      "bytes": 16509171
+    },
+    "formal_checks.py": {
+      "sha256": "f76663122ef1acc6146879b3bfc52a504a8a8b64d763aa8a821f69b4a65ad6eb",
+      "bytes": 9232
+    },
+    "formal_large.py": {
+      "sha256": "d86c23ae53e5cff172e4b7acb066011c2abba3b38654a111ca21e4fcae50751d",
+      "bytes": 23796
+    },
+    "formal_startup.py": {
+      "sha256": "da8726a858686f4fb4998791fc62aa5fa660a14a739eee79a3fa86eecb925c7d",
+      "bytes": 4097
+    },
+    "model_spec.json": {
+      "sha256": "36abfd33b96c26ec661522a477de6e4df01b6583137d518aaa460e8c8d235e36",
+      "bytes": 1113
+    },
+    "recipe_notes.md": {
+      "sha256": "24e274cb8f1608da72ff2e2b89d0f036655fbacf0c69c94a3296f7e2433bef13",
+      "bytes": 12241
+    },
+    "RUN_GUIDE.md": {
+      "sha256": "c9ae56b0bcf8574820ba005c53165be025b427d765a289b2ba2efc8a9fd83854",
+      "bytes": 8821
+    },
+    "student_step.py": {
+      "sha256": "d414ee9e8b5fb07c2dac39e3c41f1ecb91bab6c73ce49b0365dc5f7c330b5cba",
+      "bytes": 2952
+    }
+  }
+}

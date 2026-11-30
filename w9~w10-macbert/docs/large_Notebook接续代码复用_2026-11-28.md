@@ -1,0 +1,19 @@
+# 复用用户已验证的Colab第二、三、四格
+
+2026-11-28，Asia/Shanghai。用户提供11/27旧Notebook三个代码格，要求复用到当前每200步保存版本。
+
+第二格保留上传/ZIP路径检查/已有文件一致性/挂载Drive/包验证及核心检查，使用新包对应SHA256，不沿用旧0071590a…指纹；补齐sys、subprocess导入，避免依赖隐含变量。
+
+第三格固定用户指定RUN_NAME=large_seed42_20261127_102047，预填DRIVE_ACCOUNT_FREE_GIB=13并标明运行前重查账号页面。此数值来自用户，不宣称已实时核实。目录不存在则停止核查，不自动新建run。保留模型固定提交下载、command和launch_logged包装。
+
+按用户说明取消Notebook和脚本内部的Drive挂载点disk_usage配额判断。手工核实的账号剩余容量通过--drive-free-gib传给formal_large.py，仍检查有限数字、恢复至少5GiB、新训练至少12GiB。只注释Notebook检查却保留子进程同一门禁会继续误拦，因此两处同步调整。Drive目录挂载/输出路径/模型数据指纹校验保持。
+
+第四格保持用户提供的initial_flags(run)判断。已有有效断点时不启动训练；无断点残留按既有归档规则处理。当前指定run已有完整断点且恢复验收通过时，执行前3格后直接第6格，沿用--resume至epoch1。
+
+兼容来源：固定11/27原500步包，以及第一版save200包，后者manifest SHA256为91421d14c3e46613d26589e78db90fbb35db90fb13f0b5772917ae35027a2b44。构建时对两个来源都核验文件清单和受保护文件指纹；训练recipe、环境锁定。保存仍为200次更新及轮末，核心未改，不重启Adam或调度。新增的quota/IO变化以迁移记录保存，原始证据不改写。
+
+本地test_checkpoint_policy.py的6项测试通过，包含真实旧版子进程的500步及上一版200策略600步微型断点恢复、模型/Adam/LR/RNG/数据进度一致性、非法身份拒绝、手动配额边界及不调用FUSE配额检查。另对生成后的第三格注入本地路径和下载/启动桩，核对配额传给脚本、原RUN_NAME保持、第四格有有效断点时不重启、第六格恢复epoch1；ZIP解压副本验证原数据和源码。
+
+交付目录：artifacts/w10/formal_large_save200_20261128_02/。包含新配套Notebook、ZIP、build_report.json及verification.json。源文件修改前备份于D:/Desktop/校/DSH_tools/_backup/macbert_notebook_reuse_20261128_142147/。早期方案快照保留，不改写为本次执行证据。
+
+本次未连接用户Colab或Drive，真实GPU迁移、实际最新断点步数、当前账号剩余容量仍待现场核对。外围验证不代替真实训练、正式dev或本人理解验收；今天不新增核心实现项。

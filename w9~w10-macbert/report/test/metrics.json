@@ -1,0 +1,16 @@
+{
+  "rows": 12500,
+  "accuracy": 0.8696,
+  "macro_f1": 0.8686733592226752,
+  "confusion_matrix": [
+    [
+      4910,
+      1340
+    ],
+    [
+      290,
+      5960
+    ]
+  ],
+  "rule": "argmax, ties class0"
+}

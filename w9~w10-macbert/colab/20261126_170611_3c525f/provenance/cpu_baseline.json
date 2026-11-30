@@ -1,0 +1,46 @@
+{
+  "status": "COMPARISON_VERIFIED",
+  "date": "2026-11-26",
+  "model_dir": "D:\\Code\\chinese-macbert-large",
+  "sample_manifest_sha256": "f457bba4169e28eef3a6d12fe4c2cd92d795ea6ae4dabf0ef4e02c32347b24c3",
+  "student_step_sha256": "0c2dd6d527c7b39f65520aa1d9d2dd7e5aada43b80bea7e2601e1e2d27a9ecb4",
+  "effective_batch_size": 64,
+  "samples_per_case": 128,
+  "warmup_updates": 1,
+  "timed_updates": 1,
+  "conditions_matched": true,
+  "student_core_unchanged": true,
+  "results": [
+    {
+      "micro_batch_size": 2,
+      "accumulation_steps": 32,
+      "warmup64_seconds": 136.0073252000002,
+      "timed64_seconds": 135.65325870000015,
+      "pairs_per_second": 0.471791098963109,
+      "all128_training_seconds": 271.66058390000035,
+      "peak_working_set_GiB": 5.862983703613281,
+      "peak_commit_GiB": 9.757205963134766,
+      "report_sha256": "79b9d91a96d6dc31378d8fb2b8022ca7cd057bf70201e9f756c27b3b4162cf18"
+    },
+    {
+      "micro_batch_size": 4,
+      "accumulation_steps": 16,
+      "warmup64_seconds": 125.83310490000076,
+      "timed64_seconds": 135.2337668,
+      "pairs_per_second": 0.47325458363258427,
+      "all128_training_seconds": 261.0668717000008,
+      "peak_working_set_GiB": 6.4424896240234375,
+      "peak_commit_GiB": 10.341289520263672,
+      "report_sha256": "65cbcd70753edcb203645f61279d1d28cbd8c83d2ae20c617d356b91c982ebbc"
+    }
+  ],
+  "micro4_time_reduction_percent": 0.3092383507924817,
+  "micro4_throughput_increase_percent": 0.31019760073720537,
+  "limitations": [
+    "one timed update per case; no repetition uncertainty estimate",
+    "CPU only; not GPU memory or throughput",
+    "equal-sized complete64 groups only; uneven tail not checked",
+    "fixed resource-probe optimizer; not fully aligned paper recipe"
+  ],
+  "recommendation": "retain microbatch2 on this CPU for now: observed speed essentially tied, microbatch4 uses more memory"
+}

@@ -1,0 +1,83 @@
+{
+  "status": "TRAINED_HEAD_DIAGNOSTIC_COMPLETE",
+  "train_pairs": 200,
+  "dev_diagnostic_pairs": 500,
+  "losses": [
+    0.46947285503149033,
+    0.2794110387563705,
+    0.2815034806728363,
+    0.26742678254842756,
+    0.25944937765598297,
+    0.2548389378190041,
+    0.24593717813491822,
+    0.24277211904525756,
+    0.2385225462913513,
+    0.2359928585588932,
+    0.22876427978277206,
+    0.2252775576710701,
+    0.22399886593222618,
+    0.21995055794715881,
+    0.21663683116436006,
+    0.2113325098156929,
+    0.20970999628305434,
+    0.2089800000190735,
+    0.20367003381252288,
+    0.20338528364896774
+  ],
+  "epochs": 20,
+  "batch_size": 16,
+  "optimizer": "AdamW",
+  "lr": 0.0001,
+  "weight_decay": 0,
+  "seed": 42,
+  "train_only": true,
+  "train_accuracy": 0.91,
+  "train_macro_f1": 0.9044991511035654,
+  "native_train_accuracy": 0.76,
+  "native_train_macro_f1": 0.6990595611285266,
+  "native_accuracy": 0.652,
+  "native_macro_f1": 0.6314746098713974,
+  "accuracy": 0.834,
+  "macro_f1": 0.8339833983398339,
+  "confusion_labels_0_1": [
+    [
+      211,
+      67
+    ],
+    [
+      16,
+      206
+    ]
+  ],
+  "encoding_environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.4",
+      "transformers": "5.22.1",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "2.4.0",
+      "safetensors": "0.8.0"
+    }
+  },
+  "fit_environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.4",
+      "transformers": "5.22.1",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "2.4.0",
+      "safetensors": "0.8.0"
+    }
+  },
+  "cache_sha256": "b4db48edf08f7ef390feefb1b9773e869fe929b5fc7f5e909e89d4d553195dcc",
+  "student_source_sha256": "8187662f773c62883ba3d5ceba3f3dda71fce23641bb201cbac9193cabffac43",
+  "runner_sha256": "07d426fabdc2efd8d303ae7221dc889be09d08fe381df66e22b9d33309cbce0e",
+  "head_sha256": "f4ba01e35b2982f33d3ddbc44732719c1604e23f9c38072a7c98529bda2e15cc",
+  "student_interpretation": "PENDING",
+  "student_understanding": "NOT_ASSESSED",
+  "test_opened": false
+}

@@ -1,0 +1,904 @@
+{
+  "source": "D:\\Desktop\\校\\计算机\\datasets\\LCQMC\\train.txt",
+  "source_sha256": "8d9d196cb8b86e53a6ccb9d2c0682844d973eebe089590b2c46388a03d63f639",
+  "source_rows": 238766,
+  "selection": "Random(42).sample(source lines,128), retain sampled order",
+  "samples": [
+    {
+      "pair_id": "train:167622",
+      "source_line_1based": 167622,
+      "text_a": "奥特曼为什么这么厉害?",
+      "text_b": "奥特曼为什么真么厉害",
+      "label": 1
+    },
+    {
+      "pair_id": "train:029185",
+      "source_line_1based": 29185,
+      "text_a": "辽宁科技学院专科能升本吗",
+      "text_b": "辽宁科技大学信息技术学院",
+      "label": 0
+    },
+    {
+      "pair_id": "train:006557",
+      "source_line_1based": 6557,
+      "text_a": "孕妇能吃紫红薯吗？",
+      "text_b": "孕妇能吃红薯吗",
+      "label": 1
+    },
+    {
+      "pair_id": "train:194394",
+      "source_line_1based": 194394,
+      "text_a": "请问您的资金是卖家退款的还是卖家转账到您的支付宝账户的？",
+      "text_b": "支付宝之间的转账是立即到账的转出去后就是撤销退回不了的",
+      "label": 0
+    },
+    {
+      "pair_id": "train:072098",
+      "source_line_1based": 72098,
+      "text_a": "有什么搞笑的电影？",
+      "text_b": "有什么搞笑的电影",
+      "label": 1
+    },
+    {
+      "pair_id": "train:064197",
+      "source_line_1based": 64197,
+      "text_a": "这个卡通形象叫什么哦？",
+      "text_b": "这个卡通形象是什么？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:058514",
+      "source_line_1based": 58514,
+      "text_a": "默的情侣网名",
+      "text_b": "柒﹏丶筱末的情侣网名",
+      "label": 0
+    },
+    {
+      "pair_id": "train:036580",
+      "source_line_1based": 36580,
+      "text_a": "京东快递怎么查",
+      "text_b": "京东快递怎么样？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:193062",
+      "source_line_1based": 193062,
+      "text_a": "弦心距是什么？",
+      "text_b": "弦心距是什么",
+      "label": 1
+    },
+    {
+      "pair_id": "train:026869",
+      "source_line_1based": 26869,
+      "text_a": "新飞飞赚钱",
+      "text_b": "高中生赚钱",
+      "label": 0
+    },
+    {
+      "pair_id": "train:177393",
+      "source_line_1based": 177393,
+      "text_a": "无线网在手机上怎么改密码",
+      "text_b": "无线路由器设置好了电脑上不去网",
+      "label": 0
+    },
+    {
+      "pair_id": "train:194162",
+      "source_line_1based": 194162,
+      "text_a": "腌的咸鸭蛋臭了，还能吃吗？",
+      "text_b": "熟咸鸭蛋放久了有点臭，还能吃吗？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:233880",
+      "source_line_1based": 233880,
+      "text_a": "疯狂猜歌中第20关是什么歌？四个字的歌名！",
+      "text_b": "疯狂猜歌名的第七题是什么？四个字的",
+      "label": 0
+    },
+    {
+      "pair_id": "train:142965",
+      "source_line_1based": 142965,
+      "text_a": "济公属什么生肖",
+      "text_b": "济公生肖属什么",
+      "label": 1
+    },
+    {
+      "pair_id": "train:022791",
+      "source_line_1based": 22791,
+      "text_a": "有在家做手工活的活吗",
+      "text_b": "有在家做的手工活吗",
+      "label": 1
+    },
+    {
+      "pair_id": "train:154795",
+      "source_line_1based": 154795,
+      "text_a": "三更半夜打麻将什么生肖",
+      "text_b": "三更半夜打麻将是啥生肖",
+      "label": 1
+    },
+    {
+      "pair_id": "train:110605",
+      "source_line_1based": 110605,
+      "text_a": "无锡属于哪个市",
+      "text_b": "无锡属于哪个省",
+      "label": 0
+    },
+    {
+      "pair_id": "train:008332",
+      "source_line_1based": 8332,
+      "text_a": "求此女详细资料",
+      "text_b": "求此女详细资料！",
+      "label": 1
+    },
+    {
+      "pair_id": "train:007812",
+      "source_line_1based": 7812,
+      "text_a": "离婚证是什么颜色的",
+      "text_b": "离婚证是什么颜色的？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:024562",
+      "source_line_1based": 24562,
+      "text_a": "如何清洗汽车内饰",
+      "text_b": "汽车怎么清洗内饰",
+      "label": 1
+    },
+    {
+      "pair_id": "train:057315",
+      "source_line_1based": 57315,
+      "text_a": "血糖高能吃什么",
+      "text_b": "血糖高吃什么好呀",
+      "label": 1
+    },
+    {
+      "pair_id": "train:060991",
+      "source_line_1based": 60991,
+      "text_a": "世界经典文学名著系列",
+      "text_b": "世界文学经典名著",
+      "label": 0
+    },
+    {
+      "pair_id": "train:132476",
+      "source_line_1based": 132476,
+      "text_a": "怎么剪破洞牛仔裤",
+      "text_b": "牛仔裤破洞，怎么缝",
+      "label": 0
+    },
+    {
+      "pair_id": "train:157816",
+      "source_line_1based": 157816,
+      "text_a": "很抱歉，小二这边查询到您的这笔交易是正常交易的，没有退款。",
+      "text_b": "您好，这边查询到您的这笔交易是已经成功的了，给您带来的不便抱歉的了",
+      "label": 0
+    },
+    {
+      "pair_id": "train:006957",
+      "source_line_1based": 6957,
+      "text_a": "撒(三声)怎么组词？",
+      "text_b": "晃，三声，怎么组词？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:147128",
+      "source_line_1based": 147128,
+      "text_a": "属羊的性格男人的心",
+      "text_b": "属虎的男人性格",
+      "label": 0
+    },
+    {
+      "pair_id": "train:052125",
+      "source_line_1based": 52125,
+      "text_a": "女生留什么发型好看",
+      "text_b": "女生留什么发型好看？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:187701",
+      "source_line_1based": 187701,
+      "text_a": "我总是感觉很孤独怎么办",
+      "text_b": "我老是感觉自己很孤独很无助",
+      "label": 1
+    },
+    {
+      "pair_id": "train:170364",
+      "source_line_1based": 170364,
+      "text_a": "仙人掌的叶子有什么作用",
+      "text_b": "仙人掌怎么养，有什么作用呢",
+      "label": 1
+    },
+    {
+      "pair_id": "train:183849",
+      "source_line_1based": 183849,
+      "text_a": "那里可以下载爸爸去哪儿大电影？",
+      "text_b": "爸爸去哪儿电影下载",
+      "label": 1
+    },
+    {
+      "pair_id": "train:142854",
+      "source_line_1based": 142854,
+      "text_a": "这是什么动漫？好看吗？",
+      "text_b": "这是什么动漫？好看吗",
+      "label": 1
+    },
+    {
+      "pair_id": "train:109975",
+      "source_line_1based": 109975,
+      "text_a": "为什么十二生肖里没有猫?",
+      "text_b": "为什么十二生肖里没有猫？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:057788",
+      "source_line_1based": 57788,
+      "text_a": "您先登陆一下，然后点击账户设置--关闭手机登陆名",
+      "text_b": "如果您忘记了支付密码，可以尝试在【财富】-头像一栏-【密码管理】中重置密码。",
+      "label": 0
+    },
+    {
+      "pair_id": "train:117758",
+      "source_line_1based": 117758,
+      "text_a": "我想什么的作文",
+      "text_b": "关于我为什么要学习的作文",
+      "label": 0
+    },
+    {
+      "pair_id": "train:154473",
+      "source_line_1based": 154473,
+      "text_a": "吃荔枝会上火吗？",
+      "text_b": "吃荔枝会上火吗？为什么？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:072927",
+      "source_line_1based": 72927,
+      "text_a": "淘宝旺旺的问题",
+      "text_b": "淘宝旺旺的问题，",
+      "label": 1
+    },
+    {
+      "pair_id": "train:212188",
+      "source_line_1based": 212188,
+      "text_a": "逆战近身武器怎样",
+      "text_b": "逆战怎么样刷近身武器",
+      "label": 0
+    },
+    {
+      "pair_id": "train:227882",
+      "source_line_1based": 227882,
+      "text_a": "腿没力气是怎么回事",
+      "text_b": "全身没力气是怎么回事",
+      "label": 0
+    },
+    {
+      "pair_id": "train:001704",
+      "source_line_1based": 1704,
+      "text_a": "喜欢搬弄是非的人—？",
+      "text_b": "喜欢搬弄是非的人是什么",
+      "label": 0
+    },
+    {
+      "pair_id": "train:198917",
+      "source_line_1based": 198917,
+      "text_a": "悬臂梁的弯矩如何计算",
+      "text_b": "悬臂梁的剪力图和弯矩图如何画出来",
+      "label": 1
+    },
+    {
+      "pair_id": "train:211241",
+      "source_line_1based": 211241,
+      "text_a": "关于街舞的电影",
+      "text_b": "有关街舞的电影",
+      "label": 1
+    },
+    {
+      "pair_id": "train:041854",
+      "source_line_1based": 41854,
+      "text_a": "什么是比热容？",
+      "text_b": "比热容与什么有关",
+      "label": 0
+    },
+    {
+      "pair_id": "train:183014",
+      "source_line_1based": 183014,
+      "text_a": "将下列词语补充完整做",
+      "text_b": "将下列词语补充完整。",
+      "label": 1
+    },
+    {
+      "pair_id": "train:110786",
+      "source_line_1based": 110786,
+      "text_a": "吴亦凡韩文名怎么写",
+      "text_b": "吴亦凡的韩文名怎么读",
+      "label": 0
+    },
+    {
+      "pair_id": "train:089195",
+      "source_line_1based": 89195,
+      "text_a": "威海渔业公司招人是不是骗人的",
+      "text_b": "威海三程渔业捕捞有限公司是中介公司吗？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:072843",
+      "source_line_1based": 72843,
+      "text_a": "开网店商品从哪里来",
+      "text_b": "开网店那里找货源",
+      "label": 1
+    },
+    {
+      "pair_id": "train:040759",
+      "source_line_1based": 40759,
+      "text_a": "今天是啥节日？",
+      "text_b": "今天是什么节日？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:056444",
+      "source_line_1based": 56444,
+      "text_a": "怎么防止电脑辐射",
+      "text_b": "怎样防止电脑辐射",
+      "label": 1
+    },
+    {
+      "pair_id": "train:200146",
+      "source_line_1based": 200146,
+      "text_a": "在网上百度上如何宣传自己的店铺啊",
+      "text_b": "如何靠网络宣传自己的店铺",
+      "label": 1
+    },
+    {
+      "pair_id": "train:088237",
+      "source_line_1based": 88237,
+      "text_a": "麻烦您先按照小二的提示操作一下辛苦您了.",
+      "text_b": "麻烦您耐心等待邮件收到后按照邮件步骤操作好吗",
+      "label": 0
+    },
+    {
+      "pair_id": "train:026794",
+      "source_line_1based": 26794,
+      "text_a": "跪下来喝我的尿",
+      "text_b": "我想跪下喝你的尿",
+      "label": 0
+    },
+    {
+      "pair_id": "train:024313",
+      "source_line_1based": 24313,
+      "text_a": "网上订火车票安全吗？",
+      "text_b": "网上怎么买火车票？安全吗？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:099596",
+      "source_line_1based": 99596,
+      "text_a": "没身份证可以做高铁不？",
+      "text_b": "身份证掉了可以去可以坐高铁吗",
+      "label": 1
+    },
+    {
+      "pair_id": "train:025354",
+      "source_line_1based": 25354,
+      "text_a": "这个韩国女明星是谁啊",
+      "text_b": "韩国女明星，我爱上她了，这是谁",
+      "label": 1
+    },
+    {
+      "pair_id": "train:094105",
+      "source_line_1based": 94105,
+      "text_a": "天天飞车不是说送钻头吗",
+      "text_b": "天天飞车不是说送钻头吗？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:222166",
+      "source_line_1based": 222166,
+      "text_a": "最好看的恐龙电影是什么",
+      "text_b": "有什么恐龙电影好看的？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:090166",
+      "source_line_1based": 90166,
+      "text_a": "守护甜心第四部什么时候出",
+      "text_b": "守护甜心第四部什么时候有？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:158264",
+      "source_line_1based": 158264,
+      "text_a": "男生腿细好看吗",
+      "text_b": "男生穿垮裤好看么？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:069343",
+      "source_line_1based": 69343,
+      "text_a": "请问这个人物叫什么？",
+      "text_b": "请问这人物叫什么",
+      "label": 1
+    },
+    {
+      "pair_id": "train:211584",
+      "source_line_1based": 211584,
+      "text_a": "怎么样织棉鞋",
+      "text_b": "布棉鞋怎么洗？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:011391",
+      "source_line_1based": 11391,
+      "text_a": "最近有什么好看的恐怖电影吗",
+      "text_b": "最近有什么好看的恐怖电影不？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:191295",
+      "source_line_1based": 191295,
+      "text_a": "蜜蜂停在日历上，打一成语",
+      "text_b": "蜜蜂挂在日历上(打一成语)",
+      "label": 1
+    },
+    {
+      "pair_id": "train:120436",
+      "source_line_1based": 120436,
+      "text_a": "孕妇吃什么可以去胎毒",
+      "text_b": "孕妇吃什么能去胎毒",
+      "label": 1
+    },
+    {
+      "pair_id": "train:140569",
+      "source_line_1based": 140569,
+      "text_a": "种子你明白的",
+      "text_b": "要种子你明白的哦",
+      "label": 1
+    },
+    {
+      "pair_id": "train:032723",
+      "source_line_1based": 32723,
+      "text_a": "世界上最可爱的动物是什么？",
+      "text_b": "世界上什么动物最可爱？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:099231",
+      "source_line_1based": 99231,
+      "text_a": "汕头哪里有工商银行？",
+      "text_b": "汕头工商银行在哪里？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:020657",
+      "source_line_1based": 20657,
+      "text_a": "笔记本和平板电脑哪个好？",
+      "text_b": "是用移动的还是联通的卡好",
+      "label": 0
+    },
+    {
+      "pair_id": "train:144715",
+      "source_line_1based": 144715,
+      "text_a": "给我一个不爱你的理由！",
+      "text_b": "给我一个忘记的理由是谁作的词",
+      "label": 0
+    },
+    {
+      "pair_id": "train:076855",
+      "source_line_1based": 76855,
+      "text_a": "仔细看下",
+      "text_b": "您详细说明下情况尼",
+      "label": 0
+    },
+    {
+      "pair_id": "train:217424",
+      "source_line_1based": 217424,
+      "text_a": "笨拙的近义词是什么",
+      "text_b": "笨拙的近义词是什么？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:164795",
+      "source_line_1based": 164795,
+      "text_a": "天天酷跑怎么改宠物",
+      "text_b": "怎么在天天酷跑卖宠物",
+      "label": 0
+    },
+    {
+      "pair_id": "train:162142",
+      "source_line_1based": 162142,
+      "text_a": "请问您是淘宝天猫的卖家吗？",
+      "text_b": "请问您有更换其他的店铺或是商家购买尝试呢？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:232116",
+      "source_line_1based": 232116,
+      "text_a": "用尤其造句",
+      "text_b": "一年级语文造句禾，上，土",
+      "label": 0
+    },
+    {
+      "pair_id": "train:225892",
+      "source_line_1based": 225892,
+      "text_a": "手机话费可以买东西么？",
+      "text_b": "手机话费可以买什么东西？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:094801",
+      "source_line_1based": 94801,
+      "text_a": "都市丽人的内衣好吗",
+      "text_b": "都市丽人内衣好吗",
+      "label": 1
+    },
+    {
+      "pair_id": "train:151350",
+      "source_line_1based": 151350,
+      "text_a": "分式方程应用题怎么那么难啊",
+      "text_b": "现在的火车票怎么那么难买啊",
+      "label": 0
+    },
+    {
+      "pair_id": "train:050408",
+      "source_line_1based": 50408,
+      "text_a": "相爱十年董洁邓超在第几集",
+      "text_b": "董洁邓超相爱十年吻戏第几集",
+      "label": 1
+    },
+    {
+      "pair_id": "train:184700",
+      "source_line_1based": 184700,
+      "text_a": "长春西站在哪里",
+      "text_b": "长春西站在哪里？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:018234",
+      "source_line_1based": 18234,
+      "text_a": "可以截个图看一下您冻结的金额吗亲",
+      "text_b": "冻结的金额截图给我看一下",
+      "label": 1
+    },
+    {
+      "pair_id": "train:012013",
+      "source_line_1based": 12013,
+      "text_a": "长头发怎么扎丸子头",
+      "text_b": "长头发怎么做丸子头",
+      "label": 1
+    },
+    {
+      "pair_id": "train:173347",
+      "source_line_1based": 173347,
+      "text_a": "好的麻烦您.确实没有办法.给您添麻烦了.没有办法帮到您",
+      "text_b": "您好.这个也是没有办法的.确实是没有办法的.给您添麻烦了.",
+      "label": 1
+    },
+    {
+      "pair_id": "train:059743",
+      "source_line_1based": 59743,
+      "text_a": "如何鉴别金项链",
+      "text_b": "怎么鉴别白金项链",
+      "label": 1
+    },
+    {
+      "pair_id": "train:202656",
+      "source_line_1based": 202656,
+      "text_a": "吃得什么填空",
+      "text_b": "什么连不什么填空",
+      "label": 0
+    },
+    {
+      "pair_id": "train:075862",
+      "source_line_1based": 75862,
+      "text_a": "今年流行什么衣服？求图图",
+      "text_b": "今年穿什么衣服最流行",
+      "label": 1
+    },
+    {
+      "pair_id": "train:020917",
+      "source_line_1based": 20917,
+      "text_a": "她是谁，叫什么名字？",
+      "text_b": "女名字焉是像征什么",
+      "label": 0
+    },
+    {
+      "pair_id": "train:224217",
+      "source_line_1based": 224217,
+      "text_a": "帆布鞋鞋带系法exo六孔",
+      "text_b": "匡威高帮帆布鞋鞋带系法",
+      "label": 0
+    },
+    {
+      "pair_id": "train:061025",
+      "source_line_1based": 61025,
+      "text_a": "怎样注册小米账户",
+      "text_b": "小米账户怎么注册",
+      "label": 1
+    },
+    {
+      "pair_id": "train:227144",
+      "source_line_1based": 227144,
+      "text_a": "淘宝昵称怎么改",
+      "text_b": "怎么改淘宝昵称",
+      "label": 1
+    },
+    {
+      "pair_id": "train:026477",
+      "source_line_1based": 26477,
+      "text_a": "现在烧烤店麻辣小龙虾多少钱一斤？二线城市",
+      "text_b": "生的小龙虾尾北京多少钱一斤？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:099648",
+      "source_line_1based": 99648,
+      "text_a": "如何查看支付宝账号",
+      "text_b": "怎么查看自己支付宝账号",
+      "label": 1
+    },
+    {
+      "pair_id": "train:072870",
+      "source_line_1based": 72870,
+      "text_a": "支付宝没有通过实名认证可以在淘宝买东西吗？",
+      "text_b": "我用支付宝在淘宝买东西要实名认证吗？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:118859",
+      "source_line_1based": 118859,
+      "text_a": "如何预订汽车票",
+      "text_b": "怎样预订汽车票",
+      "label": 1
+    },
+    {
+      "pair_id": "train:166641",
+      "source_line_1based": 166641,
+      "text_a": "这是谁一个动漫人物",
+      "text_b": "这是哪一个动漫里的人物？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:218658",
+      "source_line_1based": 218658,
+      "text_a": "家商城是做什么的？",
+      "text_b": "什么是微商城？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:095639",
+      "source_line_1based": 95639,
+      "text_a": "这个图片的情侣头像是什么？",
+      "text_b": "这个图片的情侣头像是什么",
+      "label": 1
+    },
+    {
+      "pair_id": "train:042639",
+      "source_line_1based": 42639,
+      "text_a": "大连有哪些主要的旅游景点",
+      "text_b": "奥运期间，大连有哪些旅游景点关闭",
+      "label": 1
+    },
+    {
+      "pair_id": "train:097041",
+      "source_line_1based": 97041,
+      "text_a": "关于易语言的问题",
+      "text_b": "关于电梯的问题",
+      "label": 0
+    },
+    {
+      "pair_id": "train:093133",
+      "source_line_1based": 93133,
+      "text_a": "这两部分别是什么电影？",
+      "text_b": "梁家辉还有吴君如以前的这两部电影分别叫什么",
+      "label": 0
+    },
+    {
+      "pair_id": "train:054922",
+      "source_line_1based": 54922,
+      "text_a": "呼啦圈怎么玩？",
+      "text_b": "呼啦圈怎么转",
+      "label": 1
+    },
+    {
+      "pair_id": "train:175683",
+      "source_line_1based": 175683,
+      "text_a": "填空什么的世界",
+      "text_b": "什么的世界填空",
+      "label": 1
+    },
+    {
+      "pair_id": "train:069987",
+      "source_line_1based": 69987,
+      "text_a": "求鉴定阿迪达斯真假",
+      "text_b": "阿迪达斯求鉴定真假！",
+      "label": 1
+    },
+    {
+      "pair_id": "train:183978",
+      "source_line_1based": 183978,
+      "text_a": "求女系家族动漫",
+      "text_b": "谁有女系家族动漫，求",
+      "label": 1
+    },
+    {
+      "pair_id": "train:179188",
+      "source_line_1based": 179188,
+      "text_a": "北京现在下雪吗？",
+      "text_b": "北京现在下雪吗",
+      "label": 1
+    },
+    {
+      "pair_id": "train:169879",
+      "source_line_1based": 169879,
+      "text_a": "做梦梦见好多鸡是什么意思啊？",
+      "text_b": "梦见很多大便还有很多鱼，请问是什么意思啊？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:018718",
+      "source_line_1based": 18718,
+      "text_a": "父亲的歌词筷子兄弟的",
+      "text_b": "父亲歌词筷子兄弟",
+      "label": 1
+    },
+    {
+      "pair_id": "train:159681",
+      "source_line_1based": 159681,
+      "text_a": "最近有什么好玩滴游戏啦",
+      "text_b": "最近啊有什么好玩的游戏啊",
+      "label": 1
+    },
+    {
+      "pair_id": "train:166456",
+      "source_line_1based": 166456,
+      "text_a": "谁有玫瑰精灵",
+      "text_b": "谁买玫瑰精灵了",
+      "label": 1
+    },
+    {
+      "pair_id": "train:044863",
+      "source_line_1based": 44863,
+      "text_a": "求血色圣光刷粉器马甲文件",
+      "text_b": "求跑跑卡丁车刷骰子！",
+      "label": 0
+    },
+    {
+      "pair_id": "train:140022",
+      "source_line_1based": 140022,
+      "text_a": "怎么找回自己的百度贴吧密码？",
+      "text_b": "百度中怎么样找回密码",
+      "label": 0
+    },
+    {
+      "pair_id": "train:191137",
+      "source_line_1based": 191137,
+      "text_a": "什么牌子的电热毯好？",
+      "text_b": "什么牌子的香水，多少钱？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:064176",
+      "source_line_1based": 64176,
+      "text_a": "月嫂公司哪家好",
+      "text_b": "你是哪家公司",
+      "label": 0
+    },
+    {
+      "pair_id": "train:042835",
+      "source_line_1based": 42835,
+      "text_a": "女生用什么颜色的钱包好",
+      "text_b": "用什么颜色的钱包好。",
+      "label": 1
+    },
+    {
+      "pair_id": "train:121179",
+      "source_line_1based": 121179,
+      "text_a": "怎么样下载阿里旺旺",
+      "text_b": "怎么下载阿里旺旺？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:099472",
+      "source_line_1based": 99472,
+      "text_a": "按下列语句画出图形：",
+      "text_b": "按下列语句画出图形",
+      "label": 1
+    },
+    {
+      "pair_id": "train:070766",
+      "source_line_1based": 70766,
+      "text_a": "如何查询自己手机的密码？",
+      "text_b": "怎么查自己的手机密码",
+      "label": 1
+    },
+    {
+      "pair_id": "train:167773",
+      "source_line_1based": 167773,
+      "text_a": "怎样可以快速瘦手指",
+      "text_b": "怎样快速瘦手指",
+      "label": 1
+    },
+    {
+      "pair_id": "train:180398",
+      "source_line_1based": 180398,
+      "text_a": "苹果手机怎么下载万能钥匙？",
+      "text_b": "万能钥匙下载到苹果手机怎么下",
+      "label": 1
+    },
+    {
+      "pair_id": "train:146002",
+      "source_line_1based": 146002,
+      "text_a": "有谁知道什么植物这是",
+      "text_b": "谁知道这是什么植物？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:057571",
+      "source_line_1based": 57571,
+      "text_a": "什么牌子的洗发水去屑效果最好",
+      "text_b": "什么洗发水去屑效果好",
+      "label": 1
+    },
+    {
+      "pair_id": "train:179468",
+      "source_line_1based": 179468,
+      "text_a": "自考专业有哪些个",
+      "text_b": "自考有哪些专业",
+      "label": 1
+    },
+    {
+      "pair_id": "train:085009",
+      "source_line_1based": 85009,
+      "text_a": "吃猪肺对身体有害吗？",
+      "text_b": "吃冻梨对身体有害吗",
+      "label": 0
+    },
+    {
+      "pair_id": "train:220949",
+      "source_line_1based": 220949,
+      "text_a": "学校门口开什么店好",
+      "text_b": "在学校门口开什么店好呢",
+      "label": 1
+    },
+    {
+      "pair_id": "train:201409",
+      "source_line_1based": 201409,
+      "text_a": "有关会计证的问题",
+      "text_b": "关于会计证的问题",
+      "label": 1
+    },
+    {
+      "pair_id": "train:203424",
+      "source_line_1based": 203424,
+      "text_a": "现在上海创业做什么项目好？",
+      "text_b": "上海现在做什么投资好呢？",
+      "label": 0
+    },
+    {
+      "pair_id": "train:014664",
+      "source_line_1based": 14664,
+      "text_a": "神兽草泥马是什么动物",
+      "text_b": "草泥马是什么动物",
+      "label": 1
+    },
+    {
+      "pair_id": "train:060044",
+      "source_line_1based": 60044,
+      "text_a": "腾讯老板是谁",
+      "text_b": "腾讯的老板是谁啊？",
+      "label": 1
+    },
+    {
+      "pair_id": "train:215431",
+      "source_line_1based": 215431,
+      "text_a": "局的形近字急急急！",
+      "text_b": "放烟花日记400字急急急！",
+      "label": 0
+    },
+    {
+      "pair_id": "train:008415",
+      "source_line_1based": 8415,
+      "text_a": "请问您之前有操作过花呗的分期吗？",
+      "text_b": "您好，您一旦申请花呗分期，是无法取消的。您只可以还款一期再去还款一期的",
+      "label": 0
+    }
+  ]
+}

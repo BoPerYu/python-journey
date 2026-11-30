@@ -1,0 +1,68 @@
+{
+  "files": {
+    "state.pt": "ee286f4d8d77a523ffc7e6635c19fbf6cbb58416b69b444f31db9411aae19048"
+  },
+  "progress": {
+    "epoch": 3,
+    "next_group": 0,
+    "global_step": 11193,
+    "samples": 716298,
+    "best": {
+      "epoch": 3,
+      "accuracy": 0.9051351965462395
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "rows": 8802,
+        "accuracy": 0.8932060895251079,
+        "macro_f1": 0.8932043030538745,
+        "confusion_matrix": [
+          [
+            3913,
+            487
+          ],
+          [
+            453,
+            3949
+          ]
+        ],
+        "rule": "argmax, ties class0"
+      },
+      {
+        "epoch": 2,
+        "rows": 8802,
+        "accuracy": 0.8985457850488525,
+        "macro_f1": 0.8983240987023009,
+        "confusion_matrix": [
+          [
+            3749,
+            651
+          ],
+          [
+            242,
+            4160
+          ]
+        ],
+        "rule": "argmax, ties class0"
+      },
+      {
+        "epoch": 3,
+        "rows": 8802,
+        "accuracy": 0.9051351965462395,
+        "macro_f1": 0.9051042310268017,
+        "confusion_matrix": [
+          [
+            3904,
+            496
+          ],
+          [
+            339,
+            4063
+          ]
+        ],
+        "rule": "argmax, ties class0"
+      }
+    ]
+  }
+}

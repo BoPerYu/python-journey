@@ -1,0 +1,8 @@
+{
+  "contract_sha256": "e4e6f8cdb52eb1a552a30c766076c61cfb12f3a3653ee8d4acbf1792d4a49d72",
+  "files": {
+    "metrics.json": "42363bdba5d91d1b47f05cc1097a2ec6a4a7f65362995f427456207ec8b06702",
+    "predictions.csv": "ea4c72d4dcf5329f5a65f51f58976c111e7d6ed1257554e094880cf0c43bd6ec",
+    "evaluation.json": "62f7af0e177689af13c7ccb74c03c9b4eff33eedeef077dff3523ce994522422"
+  }
+}

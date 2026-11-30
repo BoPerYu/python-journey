@@ -1,0 +1,13 @@
+{
+  "variant": "micro8",
+  "micro_batch_size": 8,
+  "effective_batch_size": 64,
+  "accumulation_steps": 8,
+  "sample_count": 128,
+  "updates": 2,
+  "warmup_updates": 1,
+  "timed_updates": 1,
+  "max_length": 128,
+  "dtype": "float32",
+  "comparison_scope": "same128 and same observer as the already run micro2 probe"
+}

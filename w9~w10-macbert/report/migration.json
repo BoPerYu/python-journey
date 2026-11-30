@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-30",
+  "path_mapping": {
+    "w9-macbert": "w9~w10-macbert",
+    "w9-qwen-head": "w9~w10-qwen-head"
+  },
+  "reason": "user requested project names spanning W9 and W10",
+  "student_files": [
+    {
+      "old": "w9-macbert\\student_epoch.py",
+      "new": "w9~w10-macbert\\student_epoch.py",
+      "sha256": "696d96217cc47e4423ab015ea816e3fac5708e2519f19d89af93745cb2a16bdb",
+      "unchanged": true
+    },
+    {
+      "old": "w9-macbert\\student_step.py",
+      "new": "w9~w10-macbert\\student_step.py",
+      "sha256": "d414ee9e8b5fb07c2dac39e3c41f1ecb91bab6c73ce49b0365dc5f7c330b5cba",
+      "unchanged": true
+    },
+    {
+      "old": "w9-macbert\\colab\\20261126_181207_micro8_0990c9\\provenance\\student_step.py",
+      "new": "w9~w10-macbert\\colab\\20261126_181207_micro8_0990c9\\provenance\\student_step.py",
+      "sha256": "0c2dd6d527c7b39f65520aa1d9d2dd7e5aada43b80bea7e2601e1e2d27a9ecb4",
+      "unchanged": true
+    },
+    {
+      "old": "w9-macbert\\colab\\20261126_180955_micro4_92ce3b\\provenance\\student_step.py",
+      "new": "w9~w10-macbert\\colab\\20261126_180955_micro4_92ce3b\\provenance\\student_step.py",
+      "sha256": "0c2dd6d527c7b39f65520aa1d9d2dd7e5aada43b80bea7e2601e1e2d27a9ecb4",
+      "unchanged": true
+    },
+    {
+      "old": "w9-macbert\\colab\\20261126_170611_3c525f\\provenance\\student_step.py",
+      "new": "w9~w10-macbert\\colab\\20261126_170611_3c525f\\provenance\\student_step.py",
+      "sha256": "0c2dd6d527c7b39f65520aa1d9d2dd7e5aada43b80bea7e2601e1e2d27a9ecb4",
+      "unchanged": true
+    },
+    {
+      "old": "w9-qwen-head\\student_head.py",
+      "new": "w9~w10-qwen-head\\student_head.py",
+      "sha256": "2beee753b808418a596aa23af5bedb4810a60434bef91b6858d5d42aac94a5e2",
+      "unchanged": true
+    },
+    {
+      "old": "w9-qwen-head\\student_reranker_head.py",
+      "new": "w9~w10-qwen-head\\student_reranker_head.py",
+      "sha256": "8187662f773c62883ba3d5ceba3f3dda71fce23641bb201cbac9193cabffac43",
+      "unchanged": true
+    }
+  ],
+  "artifact_bytes_rewritten": false,
+  "retraining_performed": false,
+  "source_path_references_updated": true,
+  "historical_reports_keep_original_paths": true
+}

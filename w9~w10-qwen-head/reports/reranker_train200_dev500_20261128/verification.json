@@ -1,0 +1,23 @@
+{
+  "status": "RELEASE_PACKAGE_VERIFIED",
+  "checks": {
+    "head_hash": true,
+    "full_cache_hashes": true,
+    "dev_ids_labels": true,
+    "reload_500_predictions": true,
+    "reload_500_probabilities": true,
+    "accuracy_recount": true,
+    "macro_f1_recount": true,
+    "confusion_recount": true,
+    "freeze_evidence": true,
+    "offline_end_to_end_2_dev_pairs": true
+  },
+  "passed": 10,
+  "test_opened": false,
+  "actual_retraining": false,
+  "verification": "500 cached feature predictions recounted; 2 real pairs through extracted full model package",
+  "device": "cpu",
+  "dtype": "float32",
+  "accuracy": 0.834,
+  "macro_f1": 0.8339833983398339
+}

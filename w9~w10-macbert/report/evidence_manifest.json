@@ -1,0 +1,32 @@
+{
+  "files": {
+    "dev/epoch_1.json": "eee88118057321de3881c0be82718527b2d473183d88db11d7187b651cb3747f",
+    "dev/epoch_2.json": "4022c480aee6e9954149b353df7fe663a839b0de4e97346baa9d308d954a05db",
+    "dev/epoch_3.json": "f6670e819610e8dee7f94aa58fd34ea1621ff03ad683f28964cf728dbfc3d587",
+    "migration.json": "cfd2b71bcb6632e0a9fd0c6aabe60a97c2041c7197d810ba0782d575e480cd66",
+    "model_manifest.json": "8c5305d1f96c144a503a2e7a6abc5fb043f5360a6cb414cb5316f423e0c8ade2",
+    "MODEL_SHA256SUMS.txt": "f2738234b7f9eeb3d5e2d0fc4b24660030599982daf672dfc26fda654d663656",
+    "README.md": "fb921fea9b18352f959a1cca2309a96bc4191ee9f00d8ec64e53e4d7f700e7d6",
+    "recipe.json": "f2796832ca8b3e2fbdb11092febded98b5edfa763cf210bdb3bbca52268cf1e6",
+    "summary.json": "355584f0f8e7c71456e41da54eb902e87a8105f7c894d7de2eec1d3367f9c292",
+    "test/evaluation.json": "62f7af0e177689af13c7ccb74c03c9b4eff33eedeef077dff3523ce994522422",
+    "test/metrics.json": "42363bdba5d91d1b47f05cc1097a2ec6a4a7f65362995f427456207ec8b06702",
+    "test/predictions_by_line.csv": "f807d52e566d965a260e669465bffa3033ec4c07bfb1db7722131170fc77b774",
+    "test/TEST_VALID.json": "d951c3e944d375b8c63bf29389d6149424bff73d5dce2ce426a257757b0ceb2d",
+    "training/checkpoint_VALID.json": "a3bc8352f498d60f8fa3f8c3f81ac56710cc4ac58ecc4c4cbbaf6da3fd9bde31",
+    "training/identity_autodl.json": "25b5b28781cf4d192eece20932144461645bc84e8ce0c8d656c621449f3bc738",
+    "training/import.json": "9fa888c233538a3734cb7ffcc38a9694683238c5f18bfde52b1271a14e0a7822",
+    "training/latest.json": "df88b03e8afb64ff675cfdaa4301c9f85eda1c17f82e1fe21bae945eadedba59",
+    "training/provenance/bundle_manifest.json": "f4db2d0bfdfb64e15b3a73f6ff661b42380c8d8ac5410edbe0100e3438cb8057",
+    "training/provenance/historical_recipe.md": "24e274cb8f1608da72ff2e2b89d0f036655fbacf0c69c94a3296f7e2433bef13",
+    "training/provenance/model_spec.json": "36abfd33b96c26ec661522a477de6e4df01b6583137d518aaa460e8c8d235e36",
+    "training/provenance/student_step.py": "d414ee9e8b5fb07c2dac39e3c41f1ecb91bab6c73ce49b0365dc5f7c330b5cba",
+    "training/resume_acceptance.json": "f2cd283fd1f3117e877e7aa021230e596aa25a1ec74669ed6411cf1c02b1f776",
+    "training/status.json": "9b49f12431c101463bf7e1f99668a7e70883f1a96c44006d7a4e56c3e6afb2f1",
+    "training/updates.jsonl": "864fdb5a3a78d8006d8b14e908ad664b55c808741dde20ea971ba08f4726c05e",
+    "UPSTREAM_LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "verification.json": "cc693058f7d3373a074fb4a59a18e82234114340872a7f8ba433f6d60b54946b",
+    "verify_report.py": "b85ce907208b438e18627bb150df3ab4fc4e5755bdbf926fb61c855cd8723010"
+  },
+  "note": "raw report copies preserve original bytes; public predictions are a column projection; no full test inference was repeated"
+}

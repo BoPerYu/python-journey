@@ -1,0 +1,32 @@
+{
+  "status": "FORMAL_TEST_COMPLETE",
+  "split": "test",
+  "selected_epoch": 3,
+  "selection": "dev_accuracy_then_earlier_epoch",
+  "model_dir": "/root/autodl-tmp/macbert_large_500/runs/large_seed42_20261127_102047_autodl/epoch_3/model",
+  "model_sha256": "d5acf4ce0ab99a6590e4511cb65aec72960a955d5e710ef32c212a2b102472f1",
+  "test_sha256": "8969f9c16050f40df9da6f591443a47bc14c17a504a354ee4cc4ab5b9aa303d9",
+  "test_rows": 12500,
+  "length": 128,
+  "batch_size": 8,
+  "dtype": "float32",
+  "attention": "eager",
+  "tf32": false,
+  "decision": "argmax, ties class0",
+  "model_parameters_updated": false,
+  "metrics_csv_recomputed": true,
+  "seconds": 44.22479312866926,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.22.1",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "preparation_completed": true,
+  "training_epochs_completed": 3,
+  "dev_epochs_completed": 3,
+  "test_evaluation_completed": true,
+  "understanding_verified": false,
+  "scope": "single seed LCQMC fine-tuning; paper comparison pending"
+}

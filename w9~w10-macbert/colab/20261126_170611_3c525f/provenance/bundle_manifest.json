@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-26",
+  "files": {
+    "accumulation_checks.py": {
+      "bytes": 8655,
+      "sha256": "a3db1d509c2b6eeaee2de1eb5d0c4e99524269e475914f394927f5804bb63691"
+    },
+    "colab_probe.py": {
+      "bytes": 12918,
+      "sha256": "9243b0ae8310c2708f4851075d35bafe573920e93c57d4c01c3d86a51e9f76b3"
+    },
+    "cpu_baseline.json": {
+      "bytes": 1935,
+      "sha256": "538e3c73c00596be14e318589f36e45d85475650a381de8cb812da49630a7170"
+    },
+    "data/dev.txt": {
+      "bytes": 690285,
+      "sha256": "d3cd41ed89b8f6196a76ebff2aa03d5ecf42edcd12942aa865d34f7e570af7c2"
+    },
+    "data/train.txt": {
+      "bytes": 16509171,
+      "sha256": "8d9d196cb8b86e53a6ccb9d2c0682844d973eebe089590b2c46388a03d63f639"
+    },
+    "fixed_train128.json": {
+      "bytes": 27255,
+      "sha256": "f457bba4169e28eef3a6d12fe4c2cd92d795ea6ae4dabf0ef4e02c32347b24c3"
+    },
+    "model_spec.json": {
+      "bytes": 1113,
+      "sha256": "36abfd33b96c26ec661522a477de6e4df01b6583137d518aaa460e8c8d235e36"
+    },
+    "README.md": {
+      "bytes": 3419,
+      "sha256": "7cd75485c3ecb6cc172591545c6eaf83f25c9eb5f6dd13bdd12ce2d71d657b1d"
+    },
+    "student_step.py": {
+      "bytes": 2871,
+      "sha256": "0c2dd6d527c7b39f65520aa1d9d2dd7e5aada43b80bea7e2601e1e2d27a9ecb4"
+    }
+  },
+  "test_included": false,
+  "model_weights_included": false,
+  "purpose": "same128 GPU migration probe; full training not started"
+}

@@ -1,0 +1,36 @@
+{
+  "platform": "autodl",
+  "recipe": {
+    "seed": 42,
+    "epochs": 3,
+    "rows": 238766,
+    "dev_rows": 8802,
+    "length": 128,
+    "micro": 8,
+    "effective": 64,
+    "updates_per_epoch": 3731,
+    "total_updates": 11193,
+    "warmup": 1119,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "eps": 1e-06,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "clip": 1.0,
+    "save_every": 500,
+    "dtype": "float32",
+    "attention": "eager",
+    "tf32": false,
+    "selection": "dev_accuracy_then_earlier_epoch"
+  },
+  "manifest_sha256": "f4db2d0bfdfb64e15b3a73f6ff661b42380c8d8ac5410edbe0100e3438cb8057",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.22.1",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  }
+}

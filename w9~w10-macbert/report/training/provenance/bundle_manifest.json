@@ -1,0 +1,117 @@
+{
+  "platform": "autodl",
+  "recipe": {
+    "seed": 42,
+    "epochs": 3,
+    "rows": 238766,
+    "dev_rows": 8802,
+    "length": 128,
+    "micro": 8,
+    "effective": 64,
+    "updates_per_epoch": 3731,
+    "total_updates": 11193,
+    "warmup": 1119,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "eps": 1e-06,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "clip": 1.0,
+    "save_every": 500,
+    "dtype": "float32",
+    "attention": "eager",
+    "tf32": false,
+    "selection": "dev_accuracy_then_earlier_epoch"
+  },
+  "files": {
+    "core_checks.py": {
+      "sha256": "113e740e1ead0264163b2d64723f31f0382b958998456ebb3c133ddbc3a08095",
+      "bytes": 2405
+    },
+    "data/dev.txt": {
+      "sha256": "d3cd41ed89b8f6196a76ebff2aa03d5ecf42edcd12942aa865d34f7e570af7c2",
+      "bytes": 690285
+    },
+    "data/train.txt": {
+      "sha256": "8d9d196cb8b86e53a6ccb9d2c0682844d973eebe089590b2c46388a03d63f639",
+      "bytes": 16509171
+    },
+    "historical_recipe.md": {
+      "sha256": "24e274cb8f1608da72ff2e2b89d0f036655fbacf0c69c94a3296f7e2433bef13",
+      "bytes": 12241
+    },
+    "model/added_tokens.json": {
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    "model/config.json": {
+      "sha256": "9251116fcee70d06eaf5e142ae5d17153575e8f383341ee3ab479f74812b8bc7",
+      "bytes": 660
+    },
+    "model/pytorch_model.bin": {
+      "sha256": "4737fa54397e1090c49e2de6e6329e21f044c9e2476275adb9522de6b1c22e9a",
+      "bytes": 1306488754
+    },
+    "model/special_tokens_map.json": {
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "bytes": 112
+    },
+    "model/tokenizer.json": {
+      "sha256": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+      "bytes": 268961
+    },
+    "model/tokenizer_config.json": {
+      "sha256": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+      "bytes": 19
+    },
+    "model/vocab.txt": {
+      "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+      "bytes": 109540
+    },
+    "model_spec.json": {
+      "sha256": "36abfd33b96c26ec661522a477de6e4df01b6583137d518aaa460e8c8d235e36",
+      "bytes": 1113
+    },
+    "prepare_colab_transfer.py": {
+      "sha256": "32efdb5e2e59e6c2fb16c90e6acd1d127be9f54ea494d51480d520a39b6fff03",
+      "bytes": 2636
+    },
+    "requirements.txt": {
+      "sha256": "ac461cba8b9cd1d328e2c7330e88faa678fa2deebc7a569c0f0bd464a67e7081",
+      "bytes": 21
+    },
+    "runner.py": {
+      "sha256": "e7e0329c712e15e1fd45693c59990dc4cea2f1f0228ab8dbdf263f4dcd6847b4",
+      "bytes": 21595
+    },
+    "setup.sh": {
+      "sha256": "46d445717b923352a43dd297ddfd0f1f2104e4ee6942a057c5ea6bf1d73f6ee6",
+      "bytes": 491
+    },
+    "source_manifests.json": {
+      "sha256": "e3952eee646af10c2d95657dbe0fbb63f816e5cde996af0308c6551a2d43349a",
+      "bytes": 6178
+    },
+    "student_step.py": {
+      "sha256": "d414ee9e8b5fb07c2dac39e3c41f1ecb91bab6c73ce49b0365dc5f7c330b5cba",
+      "bytes": 2952
+    },
+    "train_background.sh": {
+      "sha256": "f71cca51adff7a4368192d43654053e25e983fa30cd3fe0575b38c4c59d1665c",
+      "bytes": 1075
+    },
+    "training_support.py": {
+      "sha256": "aa2e7fca9873e1976a82fb09c1ed3f3a8cafa52a311d15b26aa00a28cc7205ce",
+      "bytes": 8688
+    },
+    "USER_GUIDE.md": {
+      "sha256": "20db0c678a6e8a3400e94cb99f9be5c856a5d895ecc378095e8ec79f78979058",
+      "bytes": 14634
+    }
+  },
+  "scope": "large LCQMC downstream fine-tuning; resume, not pretraining reproduction",
+  "student_core_edited": false,
+  "test_included": false
+}
