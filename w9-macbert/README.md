@@ -1,4 +1,136 @@
-# W9 MacBERT：一批句对的一次训练更新
+# MacBERT 句对分类学习实验
+
+## 当前状态：三轮正式训练及完整 test 评估已完成（2026-11-30）
+
+目标：**使用作者公开的 MacBERT-large 预训练权重，复现其在 LCQMC 上的微调流程，并比较评估结果。** 当前已经完成单种子微调、每轮完整 dev 评估、选模和最终 test；与作者结果的同口径对照及优化配方差异汇总仍待完成。
+
+| 阶段 | 当前验收状态 |
+| --- | --- |
+| 正式训练入口、组批与训练包准备 | 已完成 |
+| 保存后退出、新进程恢复验收 | 已完成；AutoDL 从原 Colab 第500步完整断点迁移，验证恢复状态后继续训练 |
+| 真实训练 | 已完成原始 train 238766 条 × 3 epoch，共11193次更新、累计716298次样本访问 |
+| 开发集评估与选模 | 每轮完整 dev 8802 条；按 dev Accuracy 最高、并列取较早轮，选中 epoch 3 |
+| 正式测试集评估 | 已完成原始 test 12500 条；固定所选模型和 argmax 规则，无参数更新 |
+| 本地备份及结果核验 | 已下载模型、完整断点和 test 结果；文件指纹及12500条预测重算通过 |
+| 论文结果与实现差异的正式对照 | 待完成 |
+| 本人理解验收 | 尚未标记完成；代码检查、训练和评估通过不代替理解验收 |
+
+### 实际结果
+
+| 集合 | 模型轮次 | 样本数 | Accuracy | Macro-F1 |
+| --- | --- | ---: | ---: | ---: |
+| dev | epoch 1 | 8802 | 89.3206% | 89.3204% |
+| dev | epoch 2 | 8802 | 89.8546% | 89.8324% |
+| dev | epoch 3（按dev选中） | 8802 | 90.5135% | 90.5104% |
+| **test** | **epoch 3** | **12500** | **86.9600%** | **86.8673%** |
+
+Test 正确10870条、错误1630条；混淆矩阵为 `[[4910,1340],[290,5960]]`，行是真实类别、列是预测类别，类别顺序均为0、1。Test Accuracy 比所选模型的 dev 低3.5535个百分点；两个集合不同，不能仅凭这个差值断言原因。测试记录总耗时44.22秒，包含入口校验、加载、预测及结果保存，不是纯前向耗时。
+
+### 已执行的正式配置
+
+- 模型：`hfl/chinese-macbert-large`，固定预训练版本 `1cf2677c782975600ce58e2961656b1b29eddbae`；24层、hidden_size 1024、16个注意力头。旧base训练结果及检查点单独保留为历史。
+- 数据：原始train238766、dev8802、test12500；seed42、长度128、FP32、eager attention、TF32关闭。
+- 组批：micro8累计8批，有效batch64；每轮尾组46条拆为23个micro2，保留全部样本；每轮3731次更新、总11193次。
+- 优化：PyTorch AdamW，lr2e-5，betas(0.9,0.999)，eps1e-6，weight_decay0.01（bias和LayerNorm参数不衰减），梯度范数上限1.0；预热1119步后线性衰减，跨轮恢复不重启调度。
+- 保存：每500次完整更新及轮末保存完整断点；保留各轮推理模型，按dev Accuracy选模。测试使用batch8、argmax，同分取类别0，不依据test调整阈值或重新选轮次。
+- 实际AutoDL环境：RTX4090单卡；Python3.12.3、PyTorch2.8.0+cu128、Transformers5.22.1、CUDA12.8。Colab至AutoDL的迁移已记录，不声称跨硬件后续训练轨迹逐位相同。
+
+本次是有明确差异记录的PyTorch微调实现：AdamW偏差校正与参考TF优化器不同，调度不声明逐步等价；seed42、保留尾组、每轮评估及选模规则为本次显式选择。仅运行一个种子，不冒充作者多次重复的max/mean，也不承诺论文数值或导师已认可复现范围。
+
+### 当前入口与本地证据
+
+当前正式训练及恢复入口为 `autodl/runner.py`，后台启动脚本为 `autodl/train_background.sh`；最终test入口为 `autodl/evaluate_test.py`，操作手册为 `autodl/FINAL_TEST_GUIDE.md`。旧 `experiment.py`、`prepare_model.py`、`run_formal_train.py` 的base入口仅用于历史实验。
+
+以下路径相对于本项目目录；`artifacts/` 被Git忽略，模型权重、完整断点、数据和逐条预测保存在本地，不随README上传GitHub：
+
+- 三轮训练、dev及恢复验收：`artifacts/w10/autodl_results_20261129_01/large_seed42_20261127_102047_autodl/` 中的 `status.json`、`resume_acceptance.json`、各轮导出和最新完整断点。
+- 选中模型：上述目录的 `epoch_3/model/`；`model.safetensors` SHA256为 `d5acf4ce0ab99a6590e4511cb65aec72960a955d5e710ef32c212a2b102472f1`。
+- 正式test：`artifacts/w10/result/` 中的 `metrics.json`、`predictions.csv`、`evaluation.json` 和 `TEST_VALID.json`。
+- Test原始文件SHA256：`8969f9c16050f40df9da6f591443a47bc14c17a504a354ee4cc4ab5b9aa303d9`。已对结果文件和模型/数据指纹核验，并按原始行序核对12500条预测、独立重算指标。
+
+本人实现训练核心、解释指标并定位关键错误；AI负责约定的组批、保存恢复、运行入口、文档和外围验证。后续如需本人新增核心，仍须先解释整体位置、上下游、输入输出类型与形状、新名词及最小例子，再给接口和验收条件。
+
+## 历史学习记录
+
+以下保留11月早期的短测、方案准备和base学习说明，仅反映各自日期的状态。当前正式训练结果以上方2026-11-30汇总为准；历史命令不作为本次large正式入口。
+
+<details>
+<summary>展开2026-11-19至11-26历史记录</summary>
+
+## 2026-11-26：GPU三档短测与正式方案固定
+
+**micro2/4/8均已由本人在Colab实跑并返回，三档核对通过。** 相同记录环境Tesla T4/FP32/长度128/有效batch64，计时64条分别4.7555/4.5004/4.2057秒；reserved峰值5.4824/5.9883/7.0898GiB。各档同128条、2次完整更新，源码/样本/设备/梯度及调用次数检查通过。仅各1次计时，选8作为当前运行档位，不宣称统计最优。
+
+**下一步固定：large、micro8累计8批、原始train238766、总3epoch、seed42、每轮完整dev8802；先完成epoch1并保存，再从完整断点续训。** 尾部46条分23个micro2，保留全部数据与现有等大小累积核心；每轮3731次更新，总11193次。正式PyTorch优化配方、梯度裁剪、保存/恢复验收要求及其与原文的差异见 [正式运行方案](colab/MacBERT_large_正式运行方案_2026-11-26.md)。
+
+派生核对记录为 `artifacts/w10/colab_review_20261126_micro2_micro4_micro8/review.json`，只读核对脚本为 [review_gpu_results.py](colab/review_gpu_results.py)。未修改原始GPU报告或学生核心，未新启动训练。**此处是11/26的128条测速ZIP记录，不包含后续正式训练成果；正式训练与恢复验收的最新状态见文首。** 不再重复CPU试验或继续扩批次搜索。
+
+### 以下为迁移准备及首轮结果历史
+
+下方“尚未实跑”“建议比较”等描述仅反映当时状态；当前进度以文首2026-11-30汇总为准。
+
+**当前micro4/8材料已准备**：[通用对照笔记本](colab/MacBERT_large_GPU_批次对照.ipynb) 支持两个新ZIP及原micro2包；micro4/8包位于 `artifacts/w10/colab_microbatch_20261126_01/`，见 [操作与续训说明](colab/GPU_4与8批次操作及续训说明_2026-11-26.md)。第一次换新版Notebook，之后同一Notebook第2格换ZIP，再跑第3/4格。两档仍保持原128条、1次预热+1次计时，实际分包分别4对累计16批、8对累计8批，有效batch均64。GPU实测尚未进行；本地包/分组/源码检查通过。学生核心和原2包未改。正式断点续训仍未实现，不把短测包当成全量入口。
+
+**2026-11-26 首轮GPU结果已返回并核对**：来源 `colab/20261126_170611_3c525f/gpu_report.json`，状态GPU_PROBE_OK。Tesla T4实际完成128条、64个microbatch、2次参数更新；计时64条4.7555秒，约13.46对/秒，相对本地组合约28.53倍。PyTorch张量显存峰值5.39GiB、预留峰值5.48GiB，总可见显存14.56GiB。当前单次速度粗估3轮纯训练14.78小时，不含评估/断点等开销；不能假定一次免费会话足够。首轮核对见 `artifacts/w10/colab_review_20261126_170611_3c525f/review.json`。
+
+当前下一步建议为有限的GPU micro2/4/8吞吐比较，保持有效batch64；每档预热后计时3次取中位数，再锁定配置。现有colab_probe.py固定micro2，重复运行不会变成新档位；此轮仅分析，没有改写核心或启动新云端实验。旧迁移准备说明如下，是否已实跑以本段及报告为准。
+
+第一次使用Colab请先看 [逐格操作手册](colab/Colab_首次使用操作手册_2026-11-26.md)：包含文件选择、GPU设置、四个代码格、Drive结果位置及失败处理。
+
+本地CPU两档比较已结束，本人选择将MacBERT正式训练优先迁至Colab GPU。已准备 [GPU短测笔记本](colab/MacBERT_large_GPU_短测.ipynb) 和 [迁移说明](colab/README.md)，配套ZIP在 `artifacts/w10/colab_migration_20261126_01/macbert_colab_migration_20261126.zip`。上传包在发出时仅通过本地校验；现在首轮GPU已实跑并通过，见上方记录。
+
+先复用原128条、micro2、有效batch64和FP32，验证实际CUDA设备、时间和显存；报告保存Drive。包中含train/dev供后续使用，不含test或本地模型。当前笔记本不自动启动全量，正式入口的优化配方、断点恢复仍需准备和验证。
+
+## 2026-11-25 至 11/26：MacBERT-large 本地短测历史
+
+**2026-11-26 更新**：本人新增的 `train_one_update` 已通过6种等大小分包的数值检查，并由 `benchmark_accumulation.py` 完成microbatch2/4、有效batch64的两档large CPU实测。64条计时分别为135.65秒和135.23秒，峰值工作集5.86GiB和6.44GiB。本轮速度近似持平，暂保留microbatch2。当前记录见 [W10D4任务卡](D:/Desktop/校/计算机/打卡训练/W10/W10D4_今日任务.md)，完整结果为 `artifacts/w10/accumulation_20261126_01/comparison.json`。本轮支持非空、等大小、完整64组，不代表不等大小尾批已处理。
+
+当前模型目录为 `D:\Code\chinese-macbert-large`，已核验官方固定版本的权重及配置，并实际加载24层、1024维、16头模型。11/25单步短测入口为 `probe_large.py`；它调用本人已有的 `student_step.train_one_step`，通过 `lcqmc_data.iter_train_rows` 读取原始train。11/26累积训练的当前入口为上方benchmark_accumulation.py。
+
+large短测已完成：batch2、固定长度128、4次真实更新，原始8条样本，观察器检查通过。峰值工作集约5.53GiB、提交内存峰值约9.22GiB，计时预热后吞吐量约0.29对/秒。它是资源短测，不是论文batch64正式训练。完整说明见 [large短测说明](docs/large_短测说明_2026-11-25.md)，结果见 `artifacts/w10/large_probe_20261125_01/`。
+
+batch64、学习率与epoch是需显式配置的实验超参数，不是模型自带设置。原train_one_step每次清梯度并step；本人新增的train_one_update已实现等大小完整组的梯度累积。11/25的单步短测保留为历史入口，11/26当前累积检查使用accumulation_checks.py及benchmark_accumulation.py；全量large尚未启动，正式配方及尾组仍需处理。
+
+下方base命令为历史记录，`prepare_model.py`、`experiment.py`和旧`run_formal_train.py`仍有原base配置，不能当成当前large入口。
+
+## W10 base 历史记录
+
+2026-11-25 已沿用本人单句对循环完成正式训练，256条、256次更新，检查点位于 `artifacts/w10/formal_20261125_single_01/checkpoint/`。训练循环耗时约135.63秒。下方命令为本次运行入口，完整dev评估与重载核对继续作为下一段。
+
+2026-11-24 已将分散在学校 `DSH_tools` 中的 W10 代码和实验文件归回本项目。继续沿用当前目录名；源码按功能维护，运行记录放在 `artifacts/w10/`。
+
+当前沿用本人已经完成的单句对更新循环。固定样本为train256/dev200，正式训练显式选择每批1对、seed42、max_length128、AdamW学习率2e-5、1epoch，预期256次更新。源锁定配置中的batch2作为原设置留档，实际执行配置会在日志及config_used.json中记录批大小变化。
+
+| 文件或目录 | 用途 |
+| --- | --- |
+| `student_step.py` | 本人已完成的单步训练 |
+| `student_epoch.py` | 本人已完成并通过单对微小检查的整轮循环 |
+| `check_epoch.py --batch-size 1` | 三个单对batch，检查三次真实更新 |
+| `run_formal_train.py --batch-size 1` | 按单句对方式检查和正式运行 |
+| `artifacts/w10/preparation/` | 固定manifest及源配置 |
+| `artifacts/w10/timing_01/`、`timing_02/` | 原短测失败记录及通过记录 |
+| `artifacts/w10/provenance/` | 迁移前锁定配置 |
+| `artifacts/w10/formal_20261125_single_01/` | 当前单对训练输出目录 |
+
+单对检查已通过，正式入口的检查模式会依据执行批大小选择同口径的微小测试。
+
+```powershell
+& 'D:\Code\python-journey\.venv-qwen313\Scripts\python.exe' -B -X utf8 'D:\Code\python-journey\w9-macbert\run_formal_train.py' --stage check --batch-size 1
+```
+
+预期`EPOCH_LOOP_OK batches=3 samples=3 sizes=[1,1,1] updates=3`和`FORMAL_READY train=256 dev=200 batch=1 updates=256`。
+
+```powershell
+& 'D:\Code\python-journey\.venv-qwen313\Scripts\python.exe' -B -X utf8 'D:\Code\python-journey\w9-macbert\run_formal_train.py' --stage train --batch-size 1 --output-dir 'D:\Code\python-journey\w9-macbert\artifacts\w10\formal_20261125_single_01'
+```
+
+成功输出`FORMAL_TRAIN_SAVED samples=256 updates=256`，模型、tokenizer和日志写入该目录。执行日志保留源锁定配置的SHA256及执行参数差异。原短测使用batch2，单对正式轮的耗时按实际日志记录。
+
+运行器保留每批2对的入口。若以后选择该设置，可传`--batch-size 2`，并由本人在对应时点完善核心对多种批大小的支持。当前学习流程按每批1对继续。
+
+2026-11-25 批大小执行参数的外围回归10项通过。详细步骤见 [W10D3任务卡](D:/Desktop/校/计算机/打卡训练/W10/W10D3_今日任务.md)。
+
+## W9 单步验证记录
 
 **11/20 复核**：本人核心已完成，22项外围检查通过；当前源码在 `artifacts/verified_20261120_review/training_check.json` 再次完成一次真实更新，前向、反向、step 各1次。下文填写说明保留为原任务参考；本次复核没有改写本人核心。完整笔记批注见 [当日复核记录](D:/Desktop/校/计算机/打卡训练/W9/W9D5_完成检查与笔记反馈_2026-11-20.md)。
 
@@ -177,3 +309,5 @@ Set-Location -LiteralPath 'D:\Code\python-journey\w9-macbert'
 `observe` 是 `StepObserver` 的可调用对象。创建时保存模型和选定参数的独立副本；之后三次调用分别检查阶段顺序、输出形状、梯度和参数差异。它还通过 hook（事件回调）记录给定模型的前向、本次 loss 的反向以及优化器更新次数。观测器读取数据，不代替学生运行训练。
 
 三个阶段日志中的 loss 都是 0.5160534382，因为它们引用同一次前向得到的损失；后两次观察没有重新前向计算更新后的 loss。这不是参数未变化的证据，也不应据此评价分类效果。
+
+</details>
